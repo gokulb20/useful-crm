@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "./ui/button";
 import { ComposioAppsSection } from "./integrations/composio-apps-section";
+import { ComposioKeyModal } from "./integrations/composio-key-modal";
 import { McpServersSection } from "./settings/mcp-servers-section";
 
 type OllamaCloudModel = {
@@ -25,10 +26,8 @@ export function ModelsAndToolsPanel() {
 
   // ── Composio key state ──
   const [composioKey, setComposioKey] = useState<string | null>(null);
-  const [keyInput, setKeyInput] = useState("");
   const [checkingKey, setCheckingKey] = useState(true);
-  const [savingKey, setSavingKey] = useState(false);
-  const [keyError, setKeyError] = useState<string | null>(null);
+  const [keyModalOpen, setKeyModalOpen] = useState(false);
 
   // Check if a Composio key is already configured
   const checkKey = useCallback(async () => {
@@ -51,6 +50,13 @@ export function ModelsAndToolsPanel() {
   useEffect(() => {
     void checkKey();
   }, [checkKey]);
+
+  // Auto-open key modal when check finishes and no key is configured
+  useEffect(() => {
+    if (!checkingKey && composioKey === null) {
+      setKeyModalOpen(true);
+    }
+  }, [checkingKey, composioKey]);
 
   // Fetch current model from cloud settings
   useEffect(() => {
@@ -96,31 +102,9 @@ export function ModelsAndToolsPanel() {
     [selectedModel],
   );
 
-  // ── Composio key save handler ──
-  const handleSaveKey = useCallback(async () => {
-    const key = keyInput.trim();
-    if (!key) return;
-    setSavingKey(true);
-    setKeyError(null);
-    try {
-      const res = await fetch("/api/composio-key", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ apiKey: key }),
-      });
-      const payload = await res.json();
-      if (!res.ok) {
-        setKeyError(payload.error ?? "Invalid API key.");
-        return;
-      }
-      setComposioKey("configured");
-      setKeyInput("");
-    } catch (err) {
-      setKeyError(err instanceof Error ? err.message : "Failed to save API key.");
-    } finally {
-      setSavingKey(false);
-    }
-  }, [keyInput]);
+  const handleKeySaved = useCallback(() => {
+    void checkKey();
+  }, [checkKey]);
 
   const hasKey = composioKey !== null;
 
@@ -248,47 +232,20 @@ export function ModelsAndToolsPanel() {
           ) : hasKey ? (
             <ComposioAppsSection eligible={true} lockBadge={null} />
           ) : (
-            <div>
+            <div className="text-center py-6">
               <p
                 className="mb-3 text-sm"
                 style={{ color: "var(--color-text-muted)" }}
               >
-                Enter your Composio API key to connect external tools like Gmail, Calendar, Slack, and more.
+                Connect your Composio account to enable tools like Gmail, Calendar, Slack, and more.
               </p>
-              <div className="flex gap-2">
-                <input
-                  type="password"
-                  value={keyInput}
-                  onChange={(e) => setKeyInput(e.target.value)}
-                  placeholder="cs_xxxxxxxxxxxxxxxx"
-                  className="flex-1 rounded-lg px-3 py-2 text-sm outline-none transition-shadow focus:shadow-[0_0_0_3px_rgba(0,122,255,0.12)]"
-                  style={{
-                    background: "var(--color-surface-hover)",
-                    color: "var(--color-text)",
-                    border: "1px solid var(--color-border)",
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") void handleSaveKey();
-                  }}
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => void handleSaveKey()}
-                  disabled={savingKey || !keyInput.trim()}
-                >
-                  {savingKey ? "Connecting…" : "Connect"}
-                </Button>
-              </div>
-              {keyError && (
-                <p
-                  className="mt-2 text-xs"
-                  style={{ color: "var(--color-error, #ef4444)" }}
-                >
-                  {keyError}
-                </p>
-              )}
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => setKeyModalOpen(true)}
+              >
+                Enter API Key
+              </Button>
             </div>
           )}
         </div>
@@ -306,6 +263,13 @@ export function ModelsAndToolsPanel() {
           <McpServersSection />
         </div>
       </section>
+
+      {/* ─── Composio Key Modal ─── */}
+      <ComposioKeyModal
+        open={keyModalOpen}
+        onOpenChange={setKeyModalOpen}
+        onKeySaved={handleKeySaved}
+      />
     </>
   );
 }
