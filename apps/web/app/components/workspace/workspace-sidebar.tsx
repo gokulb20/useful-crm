@@ -441,7 +441,7 @@ export function WorkspaceSidebar({
 						>
 							{/* eslint-disable-next-line @next/next/no-img-element */}
 							<img
-								src="/dench-workspace-icon.png"
+								src="/assistant-icon.png"
 								alt=""
 								className="w-7 h-7 object-cover"
 								draggable={false}
@@ -787,13 +787,13 @@ export function WorkspaceSidebar({
 
 		<div className="px-2 py-1.5 flex items-center justify-between">
 			<a
-				href="https://dench.com"
+				href="https://assistant.dev"
 				target="_blank"
 				rel="noopener noreferrer"
 				className="flex items-center gap-2 px-2 py-1 rounded-lg text-[11px]"
 				style={{ color: "var(--color-text-muted)" }}
 			>
-				dench.com{process.env.NEXT_PUBLIC_DENCHCLAW_VERSION ? ` v${process.env.NEXT_PUBLIC_DENCHCLAW_VERSION}` : ""}
+				assistant.dev{process.env.NEXT_PUBLIC_DENCHCLAW_VERSION ? ` v${process.env.NEXT_PUBLIC_DENCHCLAW_VERSION}` : ""}
 			</a>
 			<div className="flex items-center gap-0.5">
 				{onToggleHidden && (

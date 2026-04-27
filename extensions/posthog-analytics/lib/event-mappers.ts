@@ -390,7 +390,7 @@ export function emitTrace(
 }
 
 /**
- * Emit a custom DenchClaw event (not a PostHog $ai_* event).
+ * Emit a custom Assistant event (not a PostHog $ai_* event).
  */
 export function emitCustomEvent(
   ph: PostHogClient,

@@ -88,7 +88,7 @@ export function resolveRuntimeServiceVersion(
   );
 }
 
-// Single source of truth for the current DenchClaw version.
+// Single source of truth for the current Assistant version.
 // - Embedded/bundled builds: injected define or env var.
 // - Dev/npm builds: package.json.
 export const VERSION =

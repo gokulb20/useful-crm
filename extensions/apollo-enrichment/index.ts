@@ -265,7 +265,7 @@ export default function register(api: OpenClawPluginApi) {
 
   if (!apiKey) {
     api.logger?.info?.(
-      "[apollo-enrichment] No Dench Cloud API key found; tool will not be registered.",
+      "[apollo-enrichment] No Cloud API key found; tool will not be registered.",
     );
     return;
   }
@@ -274,7 +274,7 @@ export default function register(api: OpenClawPluginApi) {
     name: "apollo_enrich",
     label: "Apollo Enrichment",
     description:
-      "Look up Apollo people, companies, or people search results through the Dench Cloud gateway. " +
+      "Look up Apollo people, companies, or people search results through the Cloud gateway. " +
       'Use action "people" for an individual profile, "company" for company enrichment by domain, ' +
       'or "people_search" to search people with filters such as titles, locations, and company domains.',
     parameters: ApolloEnrichParameters,

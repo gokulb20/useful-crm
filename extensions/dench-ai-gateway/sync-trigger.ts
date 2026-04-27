@@ -25,12 +25,12 @@
  *   verified healthy. That gives users the same ASAP-sync feel without
  *   the noise.
  *
- * Auth: reuses the Dench Cloud API key already read by the rest of the
+ * Auth: reuses the Cloud API key already read by the rest of the
  * plugin (`readDenchAuthProfileKey`). No new secret to provision. The
  * web endpoint validates the same key. If no key is present (Dench
  * Cloud not connected) we never arm the timer — the sync would fail
  * downstream anyway since `runGmailIncremental` calls Composio via the
- * Dench Cloud gateway.
+ * Cloud gateway.
  *
  * Logging:
  *
@@ -188,7 +188,7 @@ function bucketFor(status: number): "4xx" | "5xx" | "other" {
  * Arm the gateway-driven sync poll trigger. No-ops when:
  *
  * - The plugin's `syncTrigger.enabled` is explicitly `false`.
- * - No Dench Cloud API key is present (Dench Cloud isn't connected).
+ * - No Cloud API key is present (Cloud isn't connected).
  *
  * The function is idempotent only via the `_armed` module-level guard —
  * since plugins are loaded once per gateway process boot and the gateway
@@ -209,7 +209,7 @@ export function armSyncTrigger(api: any): void {
 
   const apiKey = readDenchAuthProfileKey();
   if (!apiKey) {
-    api?.logger?.info?.("[dench-ai-gateway] No Dench Cloud API key; sync trigger not armed.");
+    api?.logger?.info?.("[dench-ai-gateway] No Cloud API key; sync trigger not armed.");
     return;
   }
 

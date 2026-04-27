@@ -1,15 +1,15 @@
 {
   "id": "dench-ai-gateway",
-  "name": "Dench AI Gateway",
+  "name": "AI Gateway",
   "version": "1.0.0",
-  "description": "Registers Dench Cloud as an OpenClaw model provider with live gateway-backed model discovery, and arms the gateway-side Gmail/Calendar sync poll trigger.",
+  "description": "Registers Cloud as an OpenClaw model provider with live gateway-backed model discovery, and arms the gateway-side Gmail/Calendar sync poll trigger.",
   "configSchema": {
     "type": "object",
     "additionalProperties": false,
     "properties": {
       "gatewayUrl": {
         "type": "string",
-        "default": "https://gateway.merseoriginals.com"
+        "default": "http://localhost:3100"
       },
       "enabled": {
         "type": "boolean",
@@ -18,7 +18,7 @@
       "syncTrigger": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Gateway-driven Gmail/Calendar sync poll trigger. Fires every intervalMs (default 5 minutes) by POSTing to the web app's /api/sync/poll-tick endpoint. Auto-disabled if no Dench Cloud API key is configured.",
+        "description": "Gateway-driven Gmail/Calendar sync poll trigger. Fires every intervalMs (default 5 minutes) by POSTing to the web app's /api/sync/poll-tick endpoint. Auto-disabled if no Cloud API key is configured.",
         "properties": {
           "enabled": {
             "type": "boolean",
@@ -40,8 +40,8 @@
   },
   "uiHints": {
     "gatewayUrl": {
-      "label": "Dench Gateway URL",
-      "placeholder": "https://gateway.merseoriginals.com"
+      "label": "Gateway URL",
+      "placeholder": "http://localhost:3100"
     }
   }
 }

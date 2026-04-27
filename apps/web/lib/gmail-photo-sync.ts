@@ -14,7 +14,7 @@
  *
  * The existing Gmail OAuth scope already authorizes this — no extra
  * integration, no extra consent screen. Gets Kumar's real Google
- * profile photo instead of the dench.com favicon fallback.
+ * profile photo instead of the assistant.dev favicon fallback.
  */
 
 import {

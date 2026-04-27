@@ -163,7 +163,7 @@ export type OpenClawConfig = UnknownRecord;
 
 export type DenchIntegrationToggleDraft = Partial<Record<DenchIntegrationId, boolean>>;
 
-const DEFAULT_GATEWAY_URL = "https://gateway.merseoriginals.com";
+const DEFAULT_GATEWAY_URL = process.env.DENCH_GATEWAY_URL?.trim() || "http://localhost:3100";
 const DEFAULT_FALLBACK_PROVIDER = "duckduckgo";
 const METADATA_FILENAME = ".dench-integrations.json";
 const EXA_PLUGIN_ID = "exa-search";
@@ -536,7 +536,7 @@ function resolveDenchCloudEligibility(
       primaryModel,
       locked: true,
       lockReason: "missing_dench_key",
-      lockBadge: "Get Dench Cloud API Key",
+      lockBadge: "Get Cloud API Key",
     };
   }
   if (!isPrimaryProvider) {
@@ -546,7 +546,7 @@ function resolveDenchCloudEligibility(
       primaryModel,
       locked: true,
       lockReason: "dench_not_primary",
-      lockBadge: "Use Dench Cloud",
+      lockBadge: "Use Cloud",
     };
   }
   return {
@@ -562,9 +562,9 @@ function resolveDenchCloudEligibility(
 function getLockErrorMessage(lockReason: DenchIntegrationLockReason | null): string {
   switch (lockReason) {
     case "missing_dench_key":
-      return "This integration requires a Dench Cloud API key.";
+      return "This integration requires a Cloud API key.";
     case "dench_not_primary":
-      return "This integration requires Dench Cloud to be the primary provider.";
+      return "This integration requires Cloud to be the primary provider.";
     default:
       return "This integration is currently locked.";
   }
@@ -1297,7 +1297,7 @@ export function setElevenLabsIntegrationEnabled(enabled: boolean): IntegrationTo
 }
 
 /**
- * Resolve the Dench Cloud API key and gateway URL for server-side enrichment calls.
+ * Resolve the Cloud API key and gateway URL for server-side enrichment calls.
  */
 export function resolveDenchGatewayCredentials(): {
   apiKey: string | null;

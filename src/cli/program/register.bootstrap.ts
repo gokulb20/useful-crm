@@ -8,7 +8,7 @@ import { runCommandWithRuntime } from "../cli-utils.js";
 export function registerBootstrapCommand(program: Command) {
   program
     .command("bootstrap")
-    .description("Bootstrap DenchClaw on top of OpenClaw and open the web UI")
+    .description("Bootstrap Assistant on top of OpenClaw and open the web UI")
     .option("--profile <name>", "Compatibility flag; non-dench values are ignored with a warning")
     .option("--force-onboard", "Run onboarding even if config already exists", false)
     .option("--non-interactive", "Skip prompts where possible", false)
@@ -17,10 +17,10 @@ export function registerBootstrapCommand(program: Command) {
     .option("--update-now", "Run OpenClaw update before onboarding", false)
     .option("--gateway-port <port>", "Gateway port override for first-run onboarding")
     .option("--web-port <port>", "Preferred web UI port (default: 3100)")
-    .option("--dench-cloud", "Configure Dench Cloud and skip OpenClaw provider onboarding", false)
-    .option("--dench-cloud-api-key <key>", "Dench Cloud API key for bootstrap-driven setup")
-    .option("--dench-cloud-model <id>", "Stable or public Dench Cloud model id to use as default")
-    .option("--dench-gateway-url <url>", "Override the Dench Cloud gateway base URL")
+    .option("--dench-cloud", "Configure Cloud and skip OpenClaw provider onboarding", false)
+    .option("--dench-cloud-api-key <key>", "Cloud API key for bootstrap-driven setup")
+    .option("--dench-cloud-model <id>", "Stable or public Cloud model id to use as default")
+    .option("--dench-gateway-url <url>", "Override the Cloud gateway base URL")
     .option(
       "--skip-daemon-install",
       "Skip gateway daemon/service installation (for containers or environments without systemd/launchd)",

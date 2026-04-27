@@ -239,7 +239,7 @@ function createExaSearchTool(gatewayUrl: string, apiKey: string): AnyAgentTool {
     name: "exa_search",
     label: "Exa Search",
     description:
-      "Search the web through Exa via the Dench Cloud gateway, with optional text extraction, highlights, and summary generation.",
+      "Search the web through Exa via the Cloud gateway, with optional text extraction, highlights, and summary generation.",
     parameters: ExaSearchParameters,
     execute: async (_toolCallId: string, params: Record<string, unknown>) => {
       try {
@@ -264,7 +264,7 @@ function createExaContentsTool(gatewayUrl: string, apiKey: string): AnyAgentTool
     name: "exa_get_contents",
     label: "Exa Get Contents",
     description:
-      "Fetch page contents for one or more URLs through Exa via the Dench Cloud gateway.",
+      "Fetch page contents for one or more URLs through Exa via the Cloud gateway.",
     parameters: ExaContentsParameters,
     execute: async (_toolCallId: string, params: Record<string, unknown>) => {
       try {
@@ -292,7 +292,7 @@ function createExaAnswerTool(gatewayUrl: string, apiKey: string): AnyAgentTool {
   return {
     name: "exa_answer",
     label: "Exa Answer",
-    description: "Ask Exa for a citation-backed answer through the Dench Cloud gateway.",
+    description: "Ask Exa for a citation-backed answer through the Cloud gateway.",
     parameters: ExaAnswerParameters,
     execute: async (_toolCallId: string, params: Record<string, unknown>) => {
       try {
@@ -328,7 +328,7 @@ export default function register(api: OpenClawPluginApi) {
   const apiKey = readDenchAuthProfileKey();
 
   if (!apiKey) {
-    api.logger?.info?.("[exa-search] No Dench Cloud API key found; tools will not be registered.");
+    api.logger?.info?.("[exa-search] No Cloud API key found; tools will not be registered.");
     return;
   }
 

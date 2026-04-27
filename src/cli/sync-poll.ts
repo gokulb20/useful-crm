@@ -57,11 +57,11 @@ function envFallbackKey(): string | undefined {
  * `web-runtime-command.ts#startWebRuntimeCommand`, and
  * `web-runtime-command.ts#updateWebRuntimeCommand` after the web runtime
  * is verified healthy. Mirrors the auth contract the gateway plugin uses
- * (Bearer + Dench Cloud API key).
+ * (Bearer + Cloud API key).
  *
  * Caller is expected to log the outcome at most a single line — this
  * is a UX nicety, not a critical path. Returning `{ kind: "skipped" }`
- * is normal when the user is on a brand-new install with no Dench Cloud
+ * is normal when the user is on a brand-new install with no Cloud
  * key yet (skip-Dench-Cloud onboarding path).
  */
 export async function kickoffSyncPoll(params: {
@@ -109,7 +109,7 @@ export async function kickoffSyncPoll(params: {
 /**
  * Convert a `KickoffSyncPollResult` into a one-line human-readable
  * summary suitable for stdout/log emission. Empty string for the
- * "no Dench Cloud key" case so quiet installs stay quiet.
+ * "no Cloud key" case so quiet installs stay quiet.
  */
 export function summarizeKickoffSyncPoll(result: KickoffSyncPollResult): string {
   switch (result.kind) {
@@ -117,7 +117,7 @@ export function summarizeKickoffSyncPoll(result: KickoffSyncPollResult): string 
       return "Kicked off initial Gmail/Calendar sync.";
     case "skipped":
       return result.reason === "no-api-key"
-        ? "" // Quiet skip — Dench Cloud isn't configured yet.
+        ? "" // Quiet skip — Cloud isn't configured yet.
         : "Sync kickoff skipped (fetch unavailable).";
     case "error":
       if (result.reason === "http") {

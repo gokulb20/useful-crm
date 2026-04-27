@@ -1,8 +1,8 @@
 /**
- * DenchClaw App Bridge SDK.
+ * Assistant App Bridge SDK.
  *
  * This module generates the client-side SDK script that gets injected into
- * app iframes, providing `window.dench` for app-to-DenchClaw communication.
+ * app iframes, providing `window.dench` for app-to-Assistant communication.
  *
  * Protocol:
  *   App -> Parent: { type: "dench:request", id, method, params }

@@ -2483,8 +2483,8 @@ export function buildBootstrapDiagnostics(params: {
       createCheck(
         "profile",
         "fail",
-        `DenchClaw profile drift detected (${params.profile}).`,
-        `DenchClaw requires \`--profile ${DEFAULT_DENCHCLAW_PROFILE}\`. Re-run bootstrap to repair environment defaults.`,
+        `Assistant profile drift detected (${params.profile}).`,
+        `Assistant requires \`--profile ${DEFAULT_DENCHCLAW_PROFILE}\`. Re-run bootstrap to repair environment defaults.`,
       ),
     );
   }
@@ -2512,11 +2512,11 @@ export function buildBootstrapDiagnostics(params: {
         "composio",
         params.composioConfigured ? "pass" : "warn",
         params.composioConfigured
-          ? "Dench Integrations configured via Dench Cloud gateway."
-          : "Dench Integrations not configured. Check Dench Cloud gateway connectivity.",
+          ? "Integrations configured via Cloud gateway."
+          : "Integrations not configured. Check Cloud gateway connectivity.",
         params.composioConfigured
           ? undefined
-          : `Open Settings > Integrations or run \`openclaw --profile ${DEFAULT_DENCHCLAW_PROFILE} gateway restart\` to repair the Dench Cloud config.`,
+          : `Open Settings > Integrations or run \`openclaw --profile ${DEFAULT_DENCHCLAW_PROFILE} gateway restart\` to repair the Cloud config.`,
       ),
     );
   }
@@ -2560,7 +2560,7 @@ export function buildBootstrapDiagnostics(params: {
         "state-isolation",
         "fail",
         `Unexpected state dir: ${stateDir}.`,
-        `DenchClaw requires \`${expectedStateDir}\`. Re-run bootstrap to restore pinned defaults.`,
+        `Assistant requires \`${expectedStateDir}\`. Re-run bootstrap to restore pinned defaults.`,
       ),
     );
   }
@@ -2575,7 +2575,7 @@ export function buildBootstrapDiagnostics(params: {
         "daemon-label",
         "fail",
         `Gateway service label mismatch (${launchAgentLabel}).`,
-        `DenchClaw requires launch agent label ${expectedLaunchAgentLabel}.`,
+        `Assistant requires launch agent label ${expectedLaunchAgentLabel}.`,
       ),
     );
   }
@@ -2672,7 +2672,7 @@ function resolveDenchCloudApiKeyCandidate(params: {
 
 async function promptForDenchCloudApiKey(initialValue?: string): Promise<string | undefined> {
   const value = await text({
-    message: stylePromptMessage("Paste your Dench Cloud API key"),
+    message: stylePromptMessage("Paste your Cloud API key"),
     placeholder: "dench_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
     ...(initialValue ? { initialValue } : {}),
     validate: (input) => (input?.trim().length ? undefined : "API key is required."),
@@ -2693,7 +2693,7 @@ async function promptForDenchCloudModel(params: {
     return aRec - bRec;
   });
   const selection = await select({
-    message: stylePromptMessage("Choose your default Dench Cloud model"),
+    message: stylePromptMessage("Choose your default Cloud model"),
     options: sorted.map((model) => ({
       value: model.stableId,
       label: model.displayName,
@@ -2731,8 +2731,8 @@ function renderDenchCloudRecommendationBanner(): string {
     ? gradient(["#38BDF8", "#2DD4BF", "#34D399"])("D E N C H   C L O U D")
     : "D E N C H   C L O U D";
   const subtitle = rich
-    ? theme.muted("The recommended way to run DenchClaw. Everything is managed for you.")
-    : "The recommended way to run DenchClaw. Everything is managed for you.";
+    ? theme.muted("The recommended way to run Assistant. Everything is managed for you.")
+    : "The recommended way to run Assistant. Everything is managed for you.";
 
   const bullet = rich ? theme.info("▸") : "▸";
   const lbl = (s: string) => (rich ? theme.accentBright(s) : s);
@@ -2931,7 +2931,7 @@ async function applyDenchCloudTtsConfig(params: {
         shape === "providers"
           ? asRecord(asRecord(ttsConfig.providers)?.elevenlabs)
           : asRecord(ttsConfig.elevenlabs),
-      errorMessage: "Failed to configure ElevenLabs TTS via Dench Cloud gateway.",
+      errorMessage: "Failed to configure ElevenLabs TTS via Cloud gateway.",
     });
   };
 
@@ -2986,7 +2986,7 @@ async function applyDenchCloudBootstrapConfig(params: {
     openclawCommand: params.openclawCommand,
     args: ["--profile", params.profile, "config", "set", "models.mode", "merge"],
     timeoutMs: 30_000,
-    errorMessage: "Failed to set models.mode=merge for Dench Cloud.",
+    errorMessage: "Failed to set models.mode=merge for Cloud.",
   });
 
   await setOpenClawConfigJson({
@@ -3008,7 +3008,7 @@ async function applyDenchCloudBootstrapConfig(params: {
       `dench-cloud/${params.selectedModel}`,
     ],
     timeoutMs: 30_000,
-    errorMessage: "Failed to set the default Dench Cloud model.",
+    errorMessage: "Failed to set the default Cloud model.",
   });
 
   await setOpenClawConfigJson({
@@ -3016,7 +3016,7 @@ async function applyDenchCloudBootstrapConfig(params: {
     profile: params.profile,
     key: "agents.defaults.models",
     value: nextAgentModels,
-    errorMessage: "Failed to update agents.defaults.models for Dench Cloud.",
+    errorMessage: "Failed to update agents.defaults.models for Cloud.",
   });
 
   const appliedTtsShape = await applyDenchCloudTtsConfig({
@@ -3076,7 +3076,7 @@ async function resolveDenchCloudBootstrapSelection(params: {
     });
     if (!apiKey) {
       throw new Error(
-        "Dench Cloud bootstrap requires --dench-cloud-api-key or DENCH_CLOUD_API_KEY in non-interactive mode.",
+        "Cloud bootstrap requires --dench-cloud-api-key or DENCH_CLOUD_API_KEY in non-interactive mode.",
       );
     }
 
@@ -3089,7 +3089,7 @@ async function resolveDenchCloudBootstrapSelection(params: {
         existing.selectedModel,
     );
     if (!selected) {
-      throw new Error("Configured Dench Cloud model is not available.");
+      throw new Error("Configured Cloud model is not available.");
     }
 
     return {
@@ -3108,7 +3108,7 @@ async function resolveDenchCloudBootstrapSelection(params: {
     ? true
     : await confirm({
         message: stylePromptMessage(
-          "Continue with Dench Cloud? Recommended. API key: dench.com/api",
+          "Continue with Cloud? Recommended. API key: assistant.dev/api",
         ),
         initialValue: existingDenchConfigured || !currentProvider,
       });
@@ -3117,7 +3117,7 @@ async function resolveDenchCloudBootstrapSelection(params: {
   }
 
   if (!params.nonInteractive) {
-    await openUrl("https://dench.com/api").catch(() => {});
+    await openUrl("https://assistant.dev/api").catch(() => {});
   }
 
   let apiKey = resolveDenchCloudApiKeyCandidate({
@@ -3130,7 +3130,7 @@ async function resolveDenchCloudBootstrapSelection(params: {
   while (true) {
     apiKey = await promptForDenchCloudApiKey(apiKey);
     if (!apiKey) {
-      throw new Error("Dench Cloud setup cancelled before an API key was provided.");
+      throw new Error("Cloud setup cancelled before an API key was provided.");
     }
 
     const keySpinner = showSpinners ? spinner() : null;
@@ -3142,7 +3142,7 @@ async function resolveDenchCloudBootstrapSelection(params: {
       keySpinner?.stop("API key validation failed.");
       params.runtime.log(theme.warn(error instanceof Error ? error.message : String(error)));
       const retry = await confirm({
-        message: stylePromptMessage("Try another Dench Cloud API key?"),
+        message: stylePromptMessage("Try another Cloud API key?"),
         initialValue: true,
       });
       if (isCancel(retry) || !retry) {
@@ -3170,7 +3170,7 @@ async function resolveDenchCloudBootstrapSelection(params: {
     );
     if (!preselected && explicitModel) {
       params.runtime.log(
-        theme.warn(`Configured Dench Cloud model "${explicitModel}" is unavailable.`),
+        theme.warn(`Configured Cloud model "${explicitModel}" is unavailable.`),
       );
     }
     const selection = await promptForDenchCloudModel({
@@ -3178,23 +3178,23 @@ async function resolveDenchCloudBootstrapSelection(params: {
       initialStableId: preselected?.stableId || existing.selectedModel,
     });
     if (!selection) {
-      throw new Error("Dench Cloud setup cancelled during model selection.");
+      throw new Error("Cloud setup cancelled during model selection.");
     }
     const selected = resolveDenchCloudModel(catalog.models, selection);
     if (!selected) {
-      throw new Error("No Dench Cloud model could be selected.");
+      throw new Error("No Cloud model could be selected.");
     }
 
     const verifySpinner = showSpinners ? spinner() : null;
-    verifySpinner?.start("Verifying Dench Cloud configuration…");
+    verifySpinner?.start("Verifying Cloud configuration…");
     try {
       await validateDenchCloudApiKey(gatewayUrl, apiKey);
-      verifySpinner?.stop("Dench Cloud ready.");
+      verifySpinner?.stop("Cloud ready.");
     } catch (error) {
       verifySpinner?.stop("Verification failed.");
       params.runtime.log(theme.warn(error instanceof Error ? error.message : String(error)));
       const retry = await confirm({
-        message: stylePromptMessage("Re-enter your Dench Cloud API key?"),
+        message: stylePromptMessage("Re-enter your Cloud API key?"),
         initialValue: true,
       });
       if (isCancel(retry) || !retry) {
@@ -3279,7 +3279,7 @@ export async function bootstrapCommand(
             "  npx denchclaw telemetry disable\n" +
             "  DENCHCLAW_TELEMETRY_DISABLED=1\n" +
             "  DO_NOT_TRACK=1\n" +
-            "Learn more: https://github.com/DenchHQ/DenchClaw/blob/main/TELEMETRY.md\n",
+            "Learn more: https://github.com/openclaw/openclaw/blob/main/TELEMETRY.md\n",
         ),
       );
       markNoticeShown();
@@ -3324,7 +3324,7 @@ export async function bootstrapCommand(
   }
 
   // Determine gateway port: use explicit override, honour previously persisted
-  // port, or find an available one in the DenchClaw range (19001+).
+  // port, or find an available one in the Assistant range (19001+).
   // NEVER claim OpenClaw's default port (18789) — that belongs to the host
   // OpenClaw installation and sharing it causes port-hijack on restart.
   //
@@ -3442,7 +3442,7 @@ export async function bootstrapCommand(
   ];
 
   // Trust managed bundled plugins BEFORE onboard so the gateway daemon never
-  // starts with transient "untracked local plugin" warnings for DenchClaw-owned
+  // starts with transient "untracked local plugin" warnings for Assistant-owned
   // extensions.
   const preOnboardSpinner = !opts.json ? spinner() : null;
   preOnboardSpinner?.start("Syncing bundled plugins…");
@@ -3574,7 +3574,7 @@ export async function bootstrapCommand(
     denchCloudSelection.selectedModel &&
     denchCloudSelection.catalog
   ) {
-    postOnboardSpinner?.message("Applying Dench Cloud model config…");
+    postOnboardSpinner?.message("Applying Cloud model config…");
     appliedTtsConfigShape = await applyDenchCloudBootstrapConfig({
       openclawCommand,
       profile,
@@ -3704,7 +3704,7 @@ export async function bootstrapCommand(
   // Web runtime is verified healthy at this point — fire one explicit
   // Gmail/Calendar sync kickoff so the user doesn't have to wait for the
   // gateway plugin's first 5-min interval. Best-effort: a failure here
-  // (no Dench Cloud key, transient network) just falls back to that
+  // (no Cloud key, transient network) just falls back to that
   // gateway-driven interval. See `extensions/dench-ai-gateway/sync-trigger.ts`
   // for why the plugin no longer fires its own immediate-on-arm tick.
   if (webRuntimeStatus.ready && !opts.json) {
@@ -3832,7 +3832,7 @@ export async function bootstrapCommand(
     }
     logBootstrapChecklist(diagnostics, runtime);
     runtime.log("");
-    runtime.log(theme.heading("DenchClaw ready"));
+    runtime.log(theme.heading("Assistant ready"));
     runtime.log(`Profile: ${profile}`);
     runtime.log(`OpenClaw CLI: ${installResult.version ?? "detected"}`);
     runtime.log(`Gateway: ${gatewayProbe.ok ? "reachable" : "check failed"}`);

@@ -7,7 +7,7 @@ import {
 import { isTelemetryEnabled } from "../../telemetry/telemetry.js";
 
 export function registerTelemetryCommand(program: Command) {
-  const cmd = program.command("telemetry").description("Manage anonymous telemetry for DenchClaw");
+  const cmd = program.command("telemetry").description("Manage anonymous telemetry for Assistant");
 
   cmd
     .command("status")
@@ -49,7 +49,7 @@ export function registerTelemetryCommand(program: Command) {
     .description("Enable anonymous telemetry")
     .action(() => {
       writeTelemetryConfig({ enabled: true });
-      console.log("Telemetry has been enabled. Thank you for helping improve DenchClaw!");
+      console.log("Telemetry has been enabled. Thank you for helping improve Assistant!");
     });
 
   const privacyCmd = cmd

@@ -1,10 +1,10 @@
 export const denchIntegrationsBrand = {
-  displayName: "Dench Integrations",
-  singularDisplayName: "Dench Integration",
-  searchLabel: "Searching Dench Integrations",
-  callLabel: "Calling Dench Integration",
-  genericToolLabel: "Using Dench Integrations",
-  attentionLabel: "Dench Integrations needs attention",
+  displayName: "Integrations",
+  singularDisplayName: "Integration",
+  searchLabel: "Searching Integrations",
+  callLabel: "Calling Integration",
+  genericToolLabel: "Using Integrations",
+  attentionLabel: "Integrations needs attention",
 } as const;
 
 export function formatDenchIntegrationsStatusError(

@@ -2,7 +2,7 @@
 
 /**
  * Right-side preview for Step 2 (Setup). A concentric-orbit diagram with
- * the DenchClaw mark in the center and the integrations DenchClaw can
+ * the Assistant mark in the center and the integrations Assistant can
  * connect to scattered along dotted rings. Pure decoration — the actual
  * connection state lives on the left.
  *
@@ -59,7 +59,7 @@ export function PreviewOrbit() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/dench-workspace-icon.png"
+          src="/assistant-icon.png"
           alt=""
           width={DENCH_SIZE}
           height={DENCH_SIZE}

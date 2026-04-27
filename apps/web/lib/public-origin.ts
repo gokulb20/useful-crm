@@ -1,27 +1,27 @@
 /**
- * Resolves the public origin DenchClaw is reachable at — used when
+ * Resolves the public origin Assistant is reachable at — used when
  * registering OAuth callbacks (e.g. Composio) and computing the
  * `postMessage` target origin in OAuth callback popups.
  *
  * Why this helper exists:
  * - `new URL(request.url).origin` reflects the actual TCP socket
- *   DenchClaw is listening on (`http://localhost:3100`), not the public
+ *   Assistant is listening on (`http://localhost:3100`), not the public
  *   URL the user's browser is using.
  * - Next.js does NOT honor `X-Forwarded-*` headers when materializing
  *   `request.url`. Without this helper the Composio gateway would
  *   register `http://localhost:3100/api/composio/callback` as the OAuth
  *   redirect URI, which fails the moment the app is hosted behind any
- *   reverse proxy (Dench Cloud, ngrok, your own k8s ingress, etc.).
+ *   reverse proxy (Cloud, ngrok, your own k8s ingress, etc.).
  *
  * Priority:
  *   1. **Trusted forwarded headers** (`X-Forwarded-Host` +
- *      `X-Forwarded-Proto`). On Dench Cloud the in-container Nginx sets
+ *      `X-Forwarded-Proto`). On Cloud the in-container Nginx sets
  *      both, so this naturally reflects the *current* public subdomain.
  *      That matters for warm-pool slug rebinds where the underlying
  *      container keeps running across the rebind: the env var below
  *      becomes stale, but the Host header is always live.
  *
- *      Spoofing risk is bounded by deployment topology — DenchClaw
+ *      Spoofing risk is bounded by deployment topology — Assistant
  *      binds to 127.0.0.1:3100 inside the sandbox container, so these
  *      headers can only originate from the colocated Nginx instance,
  *      which sets them itself (`proxy_set_header X-Forwarded-Host

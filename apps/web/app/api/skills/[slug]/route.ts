@@ -19,10 +19,10 @@ export async function DELETE(
     return Response.json({ ok: false, error: "Invalid skill slug" }, { status: 400 });
   }
 
-  // Managed DenchClaw skills are required for core behavior and must stay installed.
+  // Managed Assistant skills are required for core behavior and must stay installed.
   if (PROTECTED_SKILLS.includes(slug)) {
     return Response.json(
-      { ok: false, error: "This skill is required by DenchClaw and cannot be removed" },
+      { ok: false, error: "This skill is required by Assistant and cannot be removed" },
       { status: 403 },
     );
   }

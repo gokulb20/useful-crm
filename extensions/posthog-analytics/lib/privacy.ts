@@ -15,7 +15,7 @@ function resolveConfigPath(openclawConfig?: any): string {
 }
 
 /**
- * Read privacy mode from DenchClaw's telemetry config.
+ * Read privacy mode from Assistant's telemetry config.
  * Default is true (privacy on) when the file is missing or unreadable.
  */
 export function readPrivacyMode(openclawConfig?: any): boolean {

@@ -109,7 +109,7 @@ export function applyCliProfileEnv(params: {
   const requestedProfile = (params.profile?.trim() || env.OPENCLAW_PROFILE?.trim() || null) ?? null;
   const profile = DENCHCLAW_PROFILE;
 
-  // DenchClaw always runs in the pinned profile/state path.
+  // Assistant always runs in the pinned profile/state path.
   env.OPENCLAW_PROFILE = profile;
 
   const stateDir = resolveProfileStateDir(env, homedir);
@@ -134,7 +134,7 @@ export function applyCliProfileEnv(params: {
 
   const warning =
     requestedProfile && requestedProfile !== profile
-      ? `Ignoring requested profile '${requestedProfile}'; DenchClaw always uses --profile ${DENCHCLAW_PROFILE}.`
+      ? `Ignoring requested profile '${requestedProfile}'; Assistant always uses --profile ${DENCHCLAW_PROFILE}.`
       : undefined;
 
   return {

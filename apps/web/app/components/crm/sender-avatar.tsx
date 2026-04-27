@@ -188,8 +188,8 @@ export function SenderAvatar(props: {
 
 	// Tier 3 — domain favicon, but ONLY for senders that look like bulk /
 	// automated mail (noreply@, notifications@, "Team" names, etc.).
-	// Real humans at a corporate domain (kumar@dench.com, mark@dench.com)
-	// should fall through to initials — the dench.com favicon is not
+	// Real humans at a corporate domain (kumar@assistant.dev, mark@assistant.dev)
+	// should fall through to initials — the assistant.dev favicon is not
 	// *their* avatar, it's the company logo, and using it here makes
 	// every coworker look identical.
 	const domain = extractDomain(email);

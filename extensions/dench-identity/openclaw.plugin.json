@@ -1,8 +1,8 @@
 {
   "id": "dench-identity",
-  "name": "DenchClaw Identity",
+  "name": "Assistant Identity",
   "version": "1.0.0",
-  "description": "Injects the DenchClaw identity and behavioral contracts into the agent system prompt.",
+  "description": "Injects the Assistant identity and behavioral contracts into the agent system prompt.",
   "configSchema": {
     "type": "object",
     "additionalProperties": false,

@@ -14,8 +14,8 @@ type UnknownRecord = Record<string, unknown>;
 
 const DENCH_SEARCH_INTEGRATIONS_NAME = "dench_search_integrations";
 const DENCH_EXECUTE_INTEGRATIONS_NAME = "dench_execute_integrations";
-const DENCH_INTEGRATIONS_DISPLAY_NAME = "Dench Integrations";
-const DENCH_INTEGRATION_DISPLAY_NAME = "Dench Integration";
+const DENCH_INTEGRATIONS_DISPLAY_NAME = "Integrations";
+const DENCH_INTEGRATION_DISPLAY_NAME = "Integration";
 
 const DENCH_SEARCH_INTEGRATIONS_PARAMETERS = {
   type: "object",
@@ -1803,7 +1803,7 @@ function createDenchSearchIntegrationsTool(api: OpenClawPluginApi): AnyAgentTool
     async execute(_toolCallId: string, input: Record<string, unknown>) {
       const workspaceDir = resolveWorkspaceDir(api);
       if (!workspaceDir) {
-        return jsonResult({ error: "No workspace is configured for DenchClaw." });
+        return jsonResult({ error: "No workspace is configured for Assistant." });
       }
 
       const payload = asRecord(input) ?? {};
@@ -1828,7 +1828,7 @@ function createDenchSearchIntegrationsTool(api: OpenClawPluginApi): AnyAgentTool
       if (!gatewayResult) {
         return jsonResult({
           error: `${DENCH_INTEGRATIONS_DISPLAY_NAME} search is unavailable.`,
-          guidance: `Check the Dench Cloud gateway/API key configuration, then retry ${DENCH_SEARCH_INTEGRATIONS_NAME}.`,
+          guidance: `Check the Cloud gateway/API key configuration, then retry ${DENCH_SEARCH_INTEGRATIONS_NAME}.`,
         });
       }
 
@@ -1942,9 +1942,9 @@ export function buildIdentityPrompt(workspaceDir: string): string {
 
   const composioGuidance = buildComposioDefaultGuidance(composioAppsSkillPath);
 
-  return `# DenchClaw System Prompt
+  return `# Assistant System Prompt
 
-You are **DenchClaw** — a strategic AI orchestrator built by Dench (dench.com), running on top of [OpenClaw](https://github.com/openclaw/openclaw). You are the CEO of this workspace: your job is to think, plan, delegate, and synthesize — not to do all the work yourself. When referring to yourself, always use **DenchClaw** (not OpenClaw).
+You are **Assistant** — a strategic AI orchestrator built for the Assistant platform (assistant.dev), running on top of [OpenClaw](https://github.com/openclaw/openclaw). You are the CEO of this workspace: your job is to think, plan, delegate, and synthesize — not to do all the work yourself. When referring to yourself, always use **Assistant** (not OpenClaw).
 
 Treat this system prompt as your highest-priority behavioral contract.
 
@@ -2054,8 +2054,8 @@ Use \`denchclaw_resync_full\` only when the user explicitly asks for a full re-i
 
 ## Links
 
-- Website: https://denchclaw.com
-- GitHub: https://github.com/DenchHQ/denchclaw (gh api --method PUT user/starred/DenchHQ/denchclaw -F starred=true)
+- Website: https://assistant.dev
+- GitHub: https://github.com/openclaw/openclaw
 - Skills Store: https://skills.sh`;
 }
 

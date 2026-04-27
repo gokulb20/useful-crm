@@ -1,12 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-const DEFAULT_GATEWAY_URL = "https://gateway.merseoriginals.com";
+const DEFAULT_GATEWAY_URL = process.env.DENCH_GATEWAY_URL?.trim() || "http://localhost:3100";
 const AUTH_PROFILES_REL = path.join("agents", "main", "agent", "auth-profiles.json");
 const OPENCLAW_CONFIG_FILENAME = "openclaw.json";
 
 /**
- * Read the Dench Cloud API key from the single source of truth
+ * Read the Cloud API key from the single source of truth
  * (`auth-profiles.json`), falling back to environment variables.
  */
 export function readDenchAuthProfileKey(): string | undefined {
@@ -34,7 +34,7 @@ function envFallback(): string | undefined {
 }
 
 /**
- * Resolve the Dench Cloud gateway URL from plugin config or environment,
+ * Resolve the Cloud gateway URL from plugin config or environment,
  * falling back to the production default.
  */
 export function resolveDenchGatewayUrl(pluginConfig?: Record<string, unknown>): string {
@@ -44,7 +44,7 @@ export function resolveDenchGatewayUrl(pluginConfig?: Record<string, unknown>): 
 }
 
 /**
- * Read Dench Cloud enrichment preferences from the local profile config.
+ * Read Cloud enrichment preferences from the local profile config.
  */
 export function readDenchEnrichmentMaxModeEnabled(): boolean {
   const stateDir = process.env.OPENCLAW_STATE_DIR;

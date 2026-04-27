@@ -220,7 +220,7 @@ export async function runCli(argv: string[] = process.argv) {
   // Enforce the minimum supported runtime before doing any work.
   assertSupportedRuntime();
 
-  // Show the animated DenchClaw banner early so it appears for ALL invocations
+  // Show the animated Assistant banner early so it appears for ALL invocations
   // (bare `denchclaw`, subcommands, help, etc.). The bannerEmitted flag inside
   // emitCliBanner prevents double-emission from the route / preAction hooks.
   if (!shouldHideCliBanner(normalizedArgv, process.env)) {

@@ -51,7 +51,7 @@ export function configureProgramHelp(program: Command, ctx: ProgramContext) {
     .version(ctx.programVersion)
     .option(
       "--dev",
-      "Compatibility flag; DenchClaw always uses --profile dench and ~/.openclaw-dench",
+      "Compatibility flag; Assistant always uses --profile dench and ~/.openclaw-dench",
     )
     .option("--profile <name>", "Compatibility flag; non-dench values are ignored with a warning");
 

@@ -6,12 +6,12 @@ import { PostHogProvider } from "./components/posthog-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DenchClaw",
+  title: "Assistant",
   description:
     "AI Workspace with an agent that connects to your apps and does the work for you",
   icons: {
-    icon: "/dench-workspace-icon.png",
-    apple: "/dench-workspace-icon.png",
+    icon: "/assistant-icon.png",
+    apple: "/assistant-icon.png",
   },
 };
 

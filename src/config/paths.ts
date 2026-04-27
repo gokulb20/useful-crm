@@ -66,7 +66,7 @@ export function resolveNewStateDir(homedir: () => string = resolveDefaultHomeDir
 
 /**
  * State directory for mutable data (sessions, logs, caches).
- * DenchClaw always pins this to ~/.openclaw-dench.
+ * Assistant always pins this to ~/.openclaw-dench.
  */
 export function resolveStateDir(
   env: NodeJS.ProcessEnv = process.env,

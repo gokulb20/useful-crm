@@ -56,7 +56,7 @@ function integrationLogo(id: DenchIntegrationId): ReactNode {
     case "apollo":
       return (
         <img
-          src="/dench-workspace-icon.png"
+          src="/assistant-icon.png"
           alt=""
           width={20}
           height={20}
@@ -72,7 +72,7 @@ function integrationLogo(id: DenchIntegrationId): ReactNode {
 function integrationDisplayNameFromId(id: DenchIntegrationId, fallbackLabel?: string): string {
   switch (id) {
     case "apollo":
-      return "Dench Enrichments";
+      return "Enrichment";
     case "exa":
       return fallbackLabel ?? "Exa";
     case "elevenlabs":
@@ -104,7 +104,7 @@ function IntegrationCard({
   const statusText = isSaving
     ? "Saving..."
     : integration.locked
-      ? "Unavailable until Dench Cloud is ready"
+      ? "Unavailable until Cloud is ready"
       : description;
 
   return (

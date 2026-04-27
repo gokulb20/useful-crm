@@ -1,4 +1,4 @@
-export const DEFAULT_DENCH_CLOUD_GATEWAY_URL = "https://gateway.merseoriginals.com";
+export const DEFAULT_DENCH_CLOUD_GATEWAY_URL = process.env.DENCH_GATEWAY_URL?.trim() || "http://localhost:3100";
 
 export type DenchCloudCatalogCost = {
   input: number;
@@ -358,15 +358,15 @@ export async function validateDenchCloudApiKey(gatewayUrl: string, apiKey: strin
 
   const message =
     response.status === 401 || response.status === 403
-      ? "Invalid Dench Cloud API key."
-      : `Dench Cloud validation failed with HTTP ${response.status}.`;
-  throw new Error(`${message} Check your key at dench.com/settings.`);
+      ? "Invalid Cloud API key."
+      : `Cloud validation failed with HTTP ${response.status}.`;
+  throw new Error(`${message} Check your key at assistant.dev/settings.`);
 }
 
 export function buildDenchCloudProviderModels(models: DenchCloudCatalogModel[]) {
   return models.map((model) => ({
     id: model.stableId,
-    name: `${model.displayName} (Dench Cloud)`,
+    name: `${model.displayName} (Cloud)`,
     reasoning: model.reasoning,
     input: [...model.input],
     cost: {
@@ -384,7 +384,7 @@ export function buildDenchCloudAgentModelEntries(models: DenchCloudCatalogModel[
   return Object.fromEntries(
     models.map((model) => [
       `dench-cloud/${model.stableId}`,
-      { alias: `${model.displayName} (Dench Cloud)` },
+      { alias: `${model.displayName} (Cloud)` },
     ]),
   );
 }

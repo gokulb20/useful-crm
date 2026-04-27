@@ -4,7 +4,7 @@ import { resolveOpenClawStateDir } from "@/lib/workspace";
 import { normalizeComposioToolkitSlug } from "@/lib/composio-normalization";
 import { readConfiguredDenchCloudSettings } from "../../../src/cli/dench-cloud";
 
-const DEFAULT_GATEWAY_URL = "https://gateway.merseoriginals.com";
+const DEFAULT_GATEWAY_URL = process.env.DENCH_GATEWAY_URL?.trim() || "http://localhost:3100";
 
 type UnknownRecord = Record<string, unknown>;
 
@@ -353,7 +353,7 @@ export function resolveComposioEligibility(): {
     return {
       eligible: false,
       lockReason: "missing_dench_key",
-      lockBadge: "Get Dench Cloud API Key",
+      lockBadge: "Get Cloud API Key",
     };
   }
   const agents = asRecord(config.agents);
@@ -366,7 +366,7 @@ export function resolveComposioEligibility(): {
     return {
       eligible: false,
       lockReason: "dench_not_primary",
-      lockBadge: "Use Dench Cloud",
+      lockBadge: "Use Cloud",
     };
   }
   return { eligible: true, lockReason: null, lockBadge: null };

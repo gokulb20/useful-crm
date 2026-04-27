@@ -19,7 +19,7 @@ export { buildDenchCloudConfigPatch } from "./config-patch.js";
 export const id = "dench-ai-gateway";
 
 const PROVIDER_ID = "dench-cloud";
-const PROVIDER_LABEL = "Dench Cloud";
+const PROVIDER_LABEL = "Cloud";
 const API_KEY_ENV_VARS = ["DENCH_CLOUD_API_KEY", "DENCH_API_KEY"] as const;
 
 type CatalogSource = "live" | "fallback";
@@ -64,7 +64,7 @@ async function promptForApiKey(prompter: any): Promise<string> {
   if (typeof prompter?.secret === "function") {
     return String(
       await prompter.secret(
-        "Enter your Dench Cloud API key (sign up at dench.com and get it at dench.com/settings)",
+        "Enter your Cloud API key (get it at assistant.dev/settings)",
       ),
     ).trim();
   }
@@ -72,7 +72,7 @@ async function promptForApiKey(prompter: any): Promise<string> {
   return String(
     await prompter.text({
       message:
-        "Enter your Dench Cloud API key (sign up at dench.com and get it at dench.com/settings)",
+        "Enter your Cloud API key (get it at assistant.dev/settings)",
     }),
   ).trim();
 }
@@ -114,9 +114,9 @@ export async function validateDenchCloudApiKey(gatewayUrl: string, apiKey: strin
 
   const message =
     response.status === 401 || response.status === 403
-      ? "Invalid Dench Cloud API key."
-      : `Dench Cloud validation failed with HTTP ${response.status}.`;
-  throw new Error(`${message} Check your key at dench.com/settings.`);
+      ? "Invalid Cloud API key."
+      : `Cloud validation failed with HTTP ${response.status}.`;
+  throw new Error(`${message} Check your key at assistant.dev/settings.`);
 }
 
 async function promptForModelSelection(params: {
@@ -126,7 +126,7 @@ async function promptForModelSelection(params: {
 }): Promise<DenchCloudCatalogModel> {
   const selectedStableId = String(
     await params.prompter.select({
-      message: "Choose your default Dench Cloud model",
+      message: "Choose your default Cloud model",
       options: params.models.map((model) => ({
         value: model.stableId,
         label: model.displayName,
@@ -138,19 +138,19 @@ async function promptForModelSelection(params: {
 
   const selected = resolveDenchCloudModel(params.models, selectedStableId);
   if (!selected) {
-    throw new Error(`Unknown Dench Cloud model "${selectedStableId}".`);
+    throw new Error(`Unknown Cloud model "${selectedStableId}".`);
   }
   return selected;
 }
 
 function buildAuthNotes(params: { gatewayUrl: string; catalog: CatalogLoadResult }): string[] {
   const notes = [
-    `Dench Cloud uses ${buildDenchGatewayApiBaseUrl(params.gatewayUrl)} for model traffic.`,
+    `Cloud uses ${buildDenchGatewayApiBaseUrl(params.gatewayUrl)} for model traffic.`,
   ];
 
   if (params.catalog.source === "fallback") {
     notes.push(
-      `Model catalog fell back to DenchClaw's bundled list (${params.catalog.detail ?? "public catalog unavailable"}).`,
+      `Model catalog fell back to Assistant's bundled list (${params.catalog.detail ?? "public catalog unavailable"}).`,
     );
   }
 
@@ -190,7 +190,7 @@ function buildProviderAuthResult(params: {
 async function runInteractiveAuth(ctx: any, gatewayUrl: string) {
   const apiKey = await promptForApiKey(ctx.prompter);
   if (!apiKey) {
-    throw new Error("A Dench Cloud API key is required.");
+    throw new Error("A Cloud API key is required.");
   }
 
   await validateDenchCloudApiKey(gatewayUrl, apiKey);
@@ -214,7 +214,7 @@ async function runNonInteractiveAuth(ctx: any, gatewayUrl: string) {
   ).trim();
   if (!apiKey) {
     throw new Error(
-      "Dench Cloud non-interactive auth requires DENCH_CLOUD_API_KEY or --dench-cloud-api-key.",
+      "Cloud non-interactive auth requires DENCH_CLOUD_API_KEY or --dench-cloud-api-key.",
     );
   }
 
@@ -225,7 +225,7 @@ async function runNonInteractiveAuth(ctx: any, gatewayUrl: string) {
     String(ctx?.opts?.denchCloudModel || process.env.DENCH_CLOUD_MODEL || "").trim(),
   );
   if (!selected) {
-    throw new Error("Configured Dench Cloud model is not available.");
+    throw new Error("Configured Cloud model is not available.");
   }
 
   return buildProviderAuthResult({
@@ -268,8 +268,8 @@ export default function register(api: any) {
     auth: [
       {
         id: "api-key",
-        label: "Dench Cloud API Key",
-        hint: "Use your Dench Cloud key from dench.com/settings",
+        label: "Cloud API Key",
+        hint: "Use your Cloud key from assistant.dev/settings",
         kind: "api_key",
         run: async (ctx: any) => await runInteractiveAuth(ctx, gatewayUrl),
         // Newer OpenClaw builds can call this hook during headless onboarding.
@@ -284,12 +284,12 @@ export default function register(api: any) {
         choiceHint: "Use Dench's managed AI gateway",
         groupId: "dench",
         groupLabel: "Dench",
-        groupHint: "Managed Dench Cloud models",
+        groupHint: "Managed Cloud models",
         methodId: "api-key",
       },
       modelPicker: {
         label: PROVIDER_LABEL,
-        hint: "Connect Dench Cloud with your API key",
+        hint: "Connect Cloud with your API key",
         methodId: "api-key",
       },
     },
@@ -307,13 +307,13 @@ export default function register(api: any) {
 
   // Arm the gateway-driven Gmail/Calendar sync poll trigger. Lives here
   // (not in the Next.js process) so the timer survives `denchclaw update`
-  // and web-runtime restarts. No-op when no Dench Cloud key is present
+  // and web-runtime restarts. No-op when no Cloud key is present
   // or when `syncTrigger.enabled` is explicitly disabled in plugin config.
   armSyncTrigger(api);
 
   // Register on-demand sync tools the agent can call when the user
   // asks for a manual refresh. Gated on the same key check as
-  // `armSyncTrigger`: without a Dench Cloud key, the underlying
+  // `armSyncTrigger`: without a Cloud key, the underlying
   // sync runner can't talk to Composio, so exposing the tools would
   // just produce confusing failures.
   if (typeof api?.registerTool === "function" && readDenchAuthProfileKey()) {

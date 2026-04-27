@@ -147,7 +147,7 @@ export async function POST(req: Request) {
   }
 
   // Seed managed skills, DuckDB, and CRM object projections.
-  // DenchClaw identity is injected at runtime via the dench-identity plugin.
+  // Assistant identity is injected at runtime via the dench-identity plugin.
   if (projectRoot) {
     const seedResult = seedWorkspaceFromAssets({ workspaceDir, packageRoot: projectRoot });
     seeded.push(...seedResult.projectionFiles);

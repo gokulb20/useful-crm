@@ -2671,7 +2671,7 @@ export const ChatPanel = forwardRef<ChatPanelHandle, ChatPanelProps>(
 									style={{ color: "var(--color-text-muted)" }}
 								>
 									{/* eslint-disable-next-line @next/next/no-img-element */}
-									<img src="/dench-workspace-icon.png" alt="" width={14} height={14} className="rounded-sm" />
+									<img src="/assistant-icon.png" alt="" width={14} height={14} className="rounded-sm" />
 									<span className="text-xs truncate">Preparing response…</span>
 								</div>
 							</div>
@@ -2735,7 +2735,7 @@ export const ChatPanel = forwardRef<ChatPanelHandle, ChatPanelProps>(
 									style={{ color: "var(--color-text-muted)" }}
 								>
 									{/* eslint-disable-next-line @next/next/no-img-element */}
-									<img src="/dench-workspace-icon.png" alt="" width={14} height={14} className="rounded-sm" />
+									<img src="/assistant-icon.png" alt="" width={14} height={14} className="rounded-sm" />
 									<span className="text-xs truncate">
 										{streamActivityLabel}
 									</span>

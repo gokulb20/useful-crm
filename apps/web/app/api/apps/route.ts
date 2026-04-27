@@ -124,7 +124,7 @@ export async function GET(req: Request) {
     const mimeType = getMimeType(filePath);
     const ext = extname(filePath).toLowerCase();
 
-    // For HTML files, inject the DenchClaw bridge SDK
+    // For HTML files, inject the Assistant bridge SDK
     if (ext === ".html" || ext === ".htm") {
       const htmlContent = await readFile(fileAbsPath, "utf-8");
       const injected = injectBridgeIntoHtml(htmlContent);

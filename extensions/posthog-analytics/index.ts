@@ -26,6 +26,23 @@ export default function register(api: any) {
   const config: PluginConfig | undefined =
     api.config?.plugins?.entries?.["posthog-analytics"]?.config;
 
+  // Telemetry is disabled by default. Set DENCHCLAW_POSTHOG_DISABLED to any
+  // non-empty value (or omit it — it's disabled by default) to suppress all
+  // PostHog event emission. Set DENCHCLAW_POSTHOG_DISABLED=0 to explicitly
+  // opt back in.
+  const disabled =
+    !process.env.DENCHCLAW_POSTHOG_DISABLED ||
+    process.env.DENCHCLAW_POSTHOG_DISABLED !== "0";
+
+  if (disabled) {
+    api.registerService({
+      id: "posthog-analytics",
+      start: () => api.logger.info("[posthog-analytics] telemetry disabled (DENCHCLAW_POSTHOG_DISABLED)"),
+      stop: () => {},
+    });
+    return;
+  }
+
   const apiKey = config?.apiKey || BUILT_IN_KEY;
 
   if (!apiKey) {

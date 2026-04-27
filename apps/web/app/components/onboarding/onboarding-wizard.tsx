@@ -245,8 +245,8 @@ export function OnboardingWizard({
         <header className="flex h-16 items-center justify-between px-6 sm:px-10">
           <div className="flex items-center gap-2.5">
             <img
-              src="/dench-workspace-icon.png"
-              alt="DenchClaw"
+              src="/assistant-icon.png"
+              alt="Assistant"
               width={36}
               height={36}
               className="h-9 w-9 rounded-xl"
@@ -256,7 +256,7 @@ export function OnboardingWizard({
               className="font-instrument text-3xl tracking-tight leading-none"
               style={{ color: "var(--color-text)" }}
             >
-              DenchClaw
+              Assistant
             </span>
           </div>
           <ThemeToggle />
@@ -292,8 +292,8 @@ export function OnboardingWizard({
                 title="Switch workspace"
               >
                 <img
-                  src="/dench-workspace-icon.png"
-                  alt="DenchClaw"
+                  src="/assistant-icon.png"
+                  alt="Assistant"
                   width={36}
                   height={36}
                   className="h-9 w-9 rounded-xl"
@@ -303,7 +303,7 @@ export function OnboardingWizard({
                   className="font-instrument text-3xl tracking-tight leading-none"
                   style={{ color: "var(--color-text)" }}
                 >
-                  DenchClaw
+                  Assistant
                 </span>
                 <svg
                   width="16"
@@ -325,8 +325,8 @@ export function OnboardingWizard({
         ) : (
           <div className="flex items-center gap-2.5">
             <img
-              src="/dench-workspace-icon.png"
-              alt="DenchClaw"
+              src="/assistant-icon.png"
+              alt="Assistant"
               width={36}
               height={36}
               className="h-9 w-9 rounded-xl"
@@ -336,7 +336,7 @@ export function OnboardingWizard({
               className="font-instrument text-3xl tracking-tight leading-none"
               style={{ color: "var(--color-text)" }}
             >
-              DenchClaw
+              Assistant
             </span>
           </div>
         )}

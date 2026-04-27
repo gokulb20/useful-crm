@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 
 const ROOT_MARKER = join("assets", "seed", "workspace.duckdb");
 
-/** Monorepo / DenchClaw package root (has assets/seed/workspace.duckdb). */
+/** Monorepo / Assistant package root (has assets/seed/workspace.duckdb). */
 export function resolveDenchPackageRoot(): string | null {
   let dir = process.cwd();
   for (let index = 0; index < 10; index += 1) {

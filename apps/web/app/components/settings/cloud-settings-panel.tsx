@@ -65,7 +65,7 @@ type ActionNotice = {
 type IntegrationDraftState = Record<DenchIntegrationId, boolean>;
 
 const MAX_MODE_PROVIDER_LOGOS = [
-  { id: "dench", name: "Dench", src: "/dench-workspace-icon.png", rounded: true },
+  { id: "dench", name: "Dench", src: "/assistant-icon.png", rounded: true },
   { id: "aviato", name: "Aviato", src: "/integrations/aviato.ico", rounded: true },
   { id: "apollo", name: "Apollo", src: "/integrations/apollo.ico", rounded: true },
   { id: "pdl", name: "People Data Labs", src: "/integrations/people-data-labs.ico", rounded: true },
@@ -77,7 +77,7 @@ const MAX_MODE_PROVIDER_LOGOS = [
   { id: "explorium", name: "Explorium", src: "/integrations/explorium.png", rounded: true },
 ] as const;
 
-const DENCH_API_KEY_URL = "https://dench.com/api";
+const DENCH_API_KEY_URL = "https://assistant.dev/api";
 
 /** Sentinel for “default voice” in radio group (empty string is avoided for Radix value). */
 const DEFAULT_VOICE_RADIO_VALUE = "__dench_default_voice__";
@@ -132,7 +132,7 @@ function applyIntegrationDraft(
         enabled: draft[integration.id],
         locked: true,
         lockReason: "dench_not_primary",
-        lockBadge: "Use Dench Cloud",
+        lockBadge: "Use Cloud",
         available: false,
       };
     }),
@@ -174,7 +174,7 @@ function EnrichmentMaxModeCard({
             Enrichment Max Mode
           </div>
           <div className="max-w-[42rem] text-xs leading-5" style={{ color: "var(--color-text-muted)" }}>
-            Run the full Dench enrichment waterfall for people and company requests, even after an early hit.
+            Run the full enrichment waterfall for people and company requests, even after an early hit.
             This gives you richer merged results, but it can take longer and use more credits.
           </div>
         </div>
@@ -263,12 +263,12 @@ function ApiKeyEntry({
         </div>
         <div className="min-w-0 flex-1">
           <div className="text-sm font-medium" style={{ color: "var(--color-text)" }}>
-            Dench Cloud
+            Cloud
           </div>
           <div className="text-[11px] mt-0.5" style={{ color: "var(--color-text-muted)" }}>
             {validationError
               ? "Your API key is invalid. Enter a new one below."
-              : "Connect to Dench Cloud for AI model access."}
+              : "Connect to Cloud for AI model access."}
           </div>
         </div>
         <a
@@ -305,7 +305,7 @@ function ApiKeyEntry({
                 onSave(keyInput.trim());
               }
             }}
-            placeholder="Paste your Dench API key..."
+            placeholder="Paste your Cloud API key..."
             className="w-full pl-9 pr-3 py-2.5 rounded-xl text-sm outline-none transition-colors"
             style={{
               background: "var(--color-surface)",
@@ -375,7 +375,7 @@ function ModelSelector({
         style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
       >
         <img
-          src="/dench-workspace-icon.png"
+          src="/assistant-icon.png"
           alt=""
           width={36}
           height={36}
@@ -385,7 +385,7 @@ function ModelSelector({
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <span className="text-sm font-medium" style={{ color: "var(--color-text)" }}>
-              Dench Cloud
+              Cloud
             </span>
             <span
               className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium"
@@ -400,11 +400,11 @@ function ModelSelector({
           <div className="text-[11px] mt-0.5" style={{ color: "var(--color-text-muted)" }}>
             {isDenchPrimary
               ? "Connected and active as your primary provider."
-              : "Connected. Select a model to use Dench Cloud as your primary provider."}
+              : "Connected. Select a model to use Cloud as your primary provider."}
           </div>
         </div>
         <a
-          href="https://dench.com/usage"
+          href="https://assistant.dev/usage"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-1 text-xs font-medium shrink-0 transition-opacity hover:opacity-80"

@@ -90,12 +90,12 @@ function GhostAction({
   );
 }
 
-/** DenchClaw workspace mark. Uses the existing asset so it themes correctly. */
+/** Assistant workspace mark. Uses the existing asset so it themes correctly. */
 function DenchCloudIcon() {
   return (
     /* eslint-disable-next-line @next/next/no-img-element */
     <img
-      src="/dench-workspace-icon.png"
+      src="/assistant-icon.png"
       alt=""
       width={28}
       height={28}
@@ -133,7 +133,7 @@ function GoogleCalendarIcon() {
 }
 
 /**
- * Step 2. Consolidates Dench Cloud + Gmail + Calendar into a single
+ * Step 2. Consolidates Cloud + Gmail + Calendar into a single
  * checklist-style screen. Each card owns its own connect logic but we keep
  * the shared surface (header, status bar, primary CTA) here so the three
  * sources feel like one setup moment, not three.
@@ -197,7 +197,7 @@ export function SetupStep({
     onStageChange(stage);
   }, [denchCloudConnected, gmailConnected, calendarConnected, onStageChange]);
 
-  // Load Dench Cloud status (checks env/CLI config on disk).
+  // Load Cloud status (checks env/CLI config on disk).
   useEffect(() => {
     let cancelled = false;
     void (async () => {
@@ -210,7 +210,7 @@ export function SetupStep({
       } catch (err) {
         if (cancelled) {return;}
         setDenchCloudError(
-          err instanceof Error ? err.message : "Could not check Dench Cloud.",
+          err instanceof Error ? err.message : "Could not check Cloud.",
         );
       } finally {
         if (!cancelled) {setDenchCloudLoading(false);}
@@ -221,7 +221,7 @@ export function SetupStep({
     };
   }, []);
 
-  // If Dench Cloud was configured via CLI but not yet recorded in onboarding
+  // If Cloud was configured via CLI but not yet recorded in onboarding
   // state, auto-accept it so the step advances without a redundant click.
   useEffect(() => {
     if (denchCloudLoading) {return;}
@@ -242,7 +242,7 @@ export function SetupStep({
         onAdvance(next);
       } catch (err) {
         setDenchCloudError(
-          err instanceof Error ? err.message : "Could not record Dench Cloud.",
+          err instanceof Error ? err.message : "Could not record Cloud.",
         );
       }
     })();
@@ -352,7 +352,7 @@ export function SetupStep({
         );
         if (!popup) {
           throw new Error(
-            "Popup was blocked. Allow popups for DenchClaw and try again.",
+            "Popup was blocked. Allow popups for Assistant and try again.",
           );
         }
         popupRef.current = popup;
@@ -386,7 +386,7 @@ export function SetupStep({
     setDenchCloudError(null);
     const trimmed = denchCloudKeyInput.trim();
     if (!trimmed) {
-      setDenchCloudError("Paste your Dench Cloud API key to continue.");
+      setDenchCloudError("Paste your Cloud API key to continue.");
       return;
     }
     setDenchCloudSubmitting(true);
@@ -530,11 +530,11 @@ export function SetupStep({
         : "idle";
 
   const requiredComplete = denchCloudConnected && gmailConnected;
-  // User may have skipped Dench Cloud (which also implicitly means skipping
+  // User may have skipped Cloud (which also implicitly means skipping
   // Gmail). In that case they still need a path forward: the state machine
   // auto-advances through subsequent steps when DC is skipped, so we treat
   // being past `connect-calendar` as "ready for sync".
-  // Continue is live as soon as the two required connections (Dench Cloud
+  // Continue is live as soon as the two required connections (Cloud
   // + Gmail) are in place. If calendar isn't connected we silently skip
   // it on click (see handleContinueToSync). This replaces the old
   // separate "Skip" affordance on the calendar row.
@@ -607,12 +607,12 @@ export function SetupStep({
       </div>
 
       <div className="divide-y divide-[var(--color-border)]">
-        {/* Dench Cloud */}
+        {/* Cloud */}
         <ConnectionCard
           id="dc-card"
           required
           icon={<DenchCloudIcon />}
-          title="Dench Cloud"
+          title="Cloud"
           description="Runs the models that power Gmail and Calendar sync."
           secondaryLabel={
             denchCloudConnected
@@ -658,7 +658,7 @@ export function SetupStep({
                 className="text-[11px] font-medium uppercase tracking-[0.06em]"
                 style={{ color: "var(--color-text-muted)" }}
               >
-                Dench Cloud API key
+                Cloud API key
               </label>
               <input
                 id="dench-cloud-key"
@@ -692,12 +692,12 @@ export function SetupStep({
               >
                 Get a key at{" "}
                 <a
-                  href="https://dench.com/api"
+                  href="https://assistant.dev/api"
                   target="_blank"
                   rel="noreferrer"
                   style={{ color: "var(--color-accent)" }}
                 >
-                  dench.com/api
+                  assistant.dev/api
                 </a>
                 .
               </p>
@@ -728,11 +728,11 @@ export function SetupStep({
             gmailConnected
               ? formatAccountLabel(state.connections?.gmail?.accountEmail)
               : gmailBlocked
-                ? "Connect Dench Cloud first."
+                ? "Connect Cloud first."
                 : "We read your inbox so People and Companies can appear."
           }
           status={gmailStatusValue}
-          disabledReason={gmailBlocked ? "Requires Dench Cloud." : undefined}
+          disabledReason={gmailBlocked ? "Requires Cloud." : undefined}
           actions={
             gmailConnected ? null : (
               <div className="flex items-center gap-3">
@@ -813,7 +813,7 @@ export function SetupStep({
             ? null
             : denchCloudConnected
               ? "Connect Gmail for the full experience, or skip ahead."
-              : "Dench Cloud unlocks the other two."}
+              : "Cloud unlocks the other two."}
         </p>
         <button
           type="button"
