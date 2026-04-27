@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import { Button } from "./ui/button";
 import { ComposioAppsSection } from "./integrations/composio-apps-section";
 import { McpServersSection } from "./settings/mcp-servers-section";
-import type { IntegrationsState } from "@/lib/integrations";
 
 type OllamaCloudModel = {
   id: string;
@@ -25,36 +24,50 @@ export function ModelsAndToolsPanel() {
   const [modelError, setModelError] = useState<string | null>(null);
 
   // ── Composio key state ──
-  const [integrationsData, setIntegrationsData] = useState<IntegrationsState | null>(null);
-  const [integrationsLoading, setIntegrationsLoading] = useState(true);
-  const [composioKeyInput, setComposioKeyInput] = useState("");
+  const [composioKey, setComposioKey] = useState<string | null>(null);
+  const [keyInput, setKeyInput] = useState("");
+  const [checkingKey, setCheckingKey] = useState(true);
   const [savingKey, setSavingKey] = useState(false);
   const [keyError, setKeyError] = useState<string | null>(null);
 
-  // Fetch integrations data to determine Composio eligibility + current model
-  const fetchIntegrations = useCallback(async () => {
-    setIntegrationsLoading(true);
+  // Check if a Composio key is already configured
+  const checkKey = useCallback(async () => {
+    setCheckingKey(true);
     try {
-      const res = await fetch("/api/integrations");
-      if (!res.ok) throw new Error("Failed to load integrations");
-      const payload = (await res.json()) as IntegrationsState;
-      setIntegrationsData(payload);
-      // Use the primary model from the integrations response as initial selection
-      if (payload.denchCloud.primaryModel) {
-        setSelectedModel(payload.denchCloud.primaryModel);
+      const res = await fetch("/api/composio-key");
+      const payload = await res.json();
+      if (payload.configured) {
+        setComposioKey("configured");
+      } else {
+        setComposioKey(null);
       }
     } catch {
-      // leave data null — will show key input
+      setComposioKey(null);
     } finally {
-      setIntegrationsLoading(false);
+      setCheckingKey(false);
     }
   }, []);
 
   useEffect(() => {
-    void fetchIntegrations();
-  }, [fetchIntegrations]);
+    void checkKey();
+  }, [checkKey]);
 
-  const hasComposioKey = integrationsData?.denchCloud.hasKey ?? false;
+  // Fetch current model from cloud settings
+  useEffect(() => {
+    void (async () => {
+      try {
+        const res = await fetch("/api/settings/cloud");
+        if (res.ok) {
+          const payload = await res.json();
+          if (payload.primaryModel) {
+            setSelectedModel(payload.primaryModel);
+          }
+        }
+      } catch {
+        // ignore — model selector starts empty
+      }
+    })();
+  }, []);
 
   // ── Model selection handler ──
   const handleModelSelect = useCallback(
@@ -84,31 +97,32 @@ export function ModelsAndToolsPanel() {
   );
 
   // ── Composio key save handler ──
-  const handleSaveComposioKey = useCallback(async () => {
-    const key = composioKeyInput.trim();
+  const handleSaveKey = useCallback(async () => {
+    const key = keyInput.trim();
     if (!key) return;
     setSavingKey(true);
     setKeyError(null);
     try {
-      const res = await fetch("/api/settings/cloud", {
+      const res = await fetch("/api/composio-key", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "save_key", apiKey: key }),
+        body: JSON.stringify({ apiKey: key }),
       });
       const payload = await res.json();
       if (!res.ok) {
-        setKeyError(payload.error ?? "Failed to save API key.");
+        setKeyError(payload.error ?? "Invalid API key.");
         return;
       }
-      setComposioKeyInput("");
-      // Refresh integrations so ComposioAppsSection sees the new key
-      await fetchIntegrations();
+      setComposioKey("configured");
+      setKeyInput("");
     } catch (err) {
       setKeyError(err instanceof Error ? err.message : "Failed to save API key.");
     } finally {
       setSavingKey(false);
     }
-  }, [composioKeyInput, fetchIntegrations]);
+  }, [keyInput]);
+
+  const hasKey = composioKey !== null;
 
   return (
     <>
@@ -221,7 +235,7 @@ export function ModelsAndToolsPanel() {
             Tools
           </h2>
 
-          {integrationsLoading ? (
+          {checkingKey ? (
             <div className="flex items-center justify-center py-8">
               <div
                 className="h-5 w-5 animate-spin rounded-full border-2"
@@ -231,7 +245,7 @@ export function ModelsAndToolsPanel() {
                 }}
               />
             </div>
-          ) : hasComposioKey ? (
+          ) : hasKey ? (
             <ComposioAppsSection eligible={true} lockBadge={null} />
           ) : (
             <div>
@@ -239,14 +253,14 @@ export function ModelsAndToolsPanel() {
                 className="mb-3 text-sm"
                 style={{ color: "var(--color-text-muted)" }}
               >
-                Enter your Composio API key to connect external tools.
+                Enter your Composio API key to connect external tools like Gmail, Calendar, Slack, and more.
               </p>
               <div className="flex gap-2">
                 <input
                   type="password"
-                  value={composioKeyInput}
-                  onChange={(e) => setComposioKeyInput(e.target.value)}
-                  placeholder="Composio API key"
+                  value={keyInput}
+                  onChange={(e) => setKeyInput(e.target.value)}
+                  placeholder="cs_xxxxxxxxxxxxxxxx"
                   className="flex-1 rounded-lg px-3 py-2 text-sm outline-none transition-shadow focus:shadow-[0_0_0_3px_rgba(0,122,255,0.12)]"
                   style={{
                     background: "var(--color-surface-hover)",
@@ -254,15 +268,15 @@ export function ModelsAndToolsPanel() {
                     border: "1px solid var(--color-border)",
                   }}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter") void handleSaveComposioKey();
+                    if (e.key === "Enter") void handleSaveKey();
                   }}
                 />
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
-                  onClick={() => void handleSaveComposioKey()}
-                  disabled={savingKey || !composioKeyInput.trim()}
+                  onClick={() => void handleSaveKey()}
+                  disabled={savingKey || !keyInput.trim()}
                 >
                   {savingKey ? "Connecting…" : "Connect"}
                 </Button>
