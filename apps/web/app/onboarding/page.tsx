@@ -1,18 +1,23 @@
-import { readOnboardingState } from "@/lib/denchclaw-state";
+import { readOnboardingState, isOnboardingComplete, completeOnboarding } from "@/lib/denchclaw-state";
 import { discoverWorkspaces, getActiveWorkspaceName } from "@/lib/workspace";
+import { redirect } from "next/navigation";
 import { OnboardingWizard } from "../components/onboarding/onboarding-wizard";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export default function OnboardingPage() {
+  // If onboarding is already complete (or user has a workspace), skip to app
+  const hasWorkspaces = discoverWorkspaces().length > 0;
+  if (isOnboardingComplete() || hasWorkspaces) {
+    // Auto-complete onboarding state if they have a workspace but state is stale
+    if (!isOnboardingComplete() && hasWorkspaces) {
+      completeOnboarding();
+    }
+    redirect("/");
+  }
+
   const initialState = readOnboardingState();
-  // Don't hard-redirect on `complete` — the wizard itself renders the final
-  // landing ("You're all set, {name}") with an explicit "Open workspace"
-  // button rather than an auto-bounce.
-  // Read workspace inventory server-side so the wizard renders the workspace
-  // switcher without an initial loading flicker. The switcher itself only
-  // appears when more than one workspace exists.
   const workspaces = discoverWorkspaces();
   const activeWorkspace = getActiveWorkspaceName();
   return (

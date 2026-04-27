@@ -70,6 +70,7 @@ import { SkillStorePanel } from "../components/skill-store/skill-store-panel";
 import { IntegrationsPanel } from "../components/integrations/integrations-panel";
 import { ChatComposioModalHost } from "../components/integrations/chat-composio-modal-host";
 import { CloudSettingsPanel } from "../components/settings/cloud-settings-panel";
+import { ModelsAndToolsPanel } from "../components/models-and-tools-panel";
 import { CronJobDetail } from "../components/cron/cron-job-detail";
 import { CronSessionView } from "../components/cron/cron-session-view";
 import type { CronJob, CronJobsResponse } from "../types/cron";
@@ -358,8 +359,9 @@ function nodeToContentTabKind(nodeType: string, path: string): ContentTabKind {
   if (path === "~cron") return "cron-dashboard";
   if (path.startsWith("~cron/")) return "cron-job";
   if (path === "~skills") return "skills";
-  if (path === "~integrations") return "integrations";
-  if (path === "~cloud") return "cloud";
+  if (path === "~models-and-tools") return "models-and-tools";
+  if (path === "~integrations") return "integrations"; // backward compat
+  if (path === "~cloud") return "cloud"; // backward compat
   if (path === "~crm/inbox") return "crm-inbox";
   if (path === "~crm/calendar") return "crm-calendar";
   switch (nodeType) {
@@ -1221,8 +1223,7 @@ function WorkspacePageInner() {
   const handleNavigate = useCallback(
     (
       target:
-        | "cloud"
-        | "integrations"
+        | "models-and-tools"
         | "skills"
         | "cron"
         | "crm-people"
@@ -1252,8 +1253,9 @@ function WorkspacePageInner() {
 
       // Map sidebar nav targets directly to content tabs in the new model.
       const config = {
-        cloud: { path: "~cloud", name: "Cloud" },
-        integrations: { path: "~integrations", name: "Integrations" },
+        "models-and-tools": { path: "~models-and-tools", name: "Models & Tools" },
+        cloud: { path: "~cloud", name: "Cloud" }, // backward compat
+        integrations: { path: "~integrations", name: "Integrations" }, // backward compat
         skills: { path: "~skills", name: "Skills" },
         cron: { path: "~cron", name: "Cron" },
         "crm-inbox": { path: "~crm/inbox", name: "Inbox" },
@@ -1274,7 +1276,7 @@ function WorkspacePageInner() {
   }, []);
 
   const handleComposioFallbackToIntegrations = useCallback(() => {
-    handleNavigate("integrations");
+    handleNavigate("models-and-tools");
   }, [handleNavigate]);
 
   const handleNodeSelect = useCallback(
@@ -1331,8 +1333,9 @@ function WorkspacePageInner() {
         return;
       }
       if (node.path === "~skills") { handleNavigate("skills"); return; }
-      if (node.path === "~integrations") { handleNavigate("integrations"); return; }
-      if (node.path === "~cloud") { handleNavigate("cloud"); return; }
+      if (node.path === "~integrations") { handleNavigate("models-and-tools"); return; }
+      if (node.path === "~cloud") { handleNavigate("models-and-tools"); return; }
+      if (node.path === "~models-and-tools") { handleNavigate("models-and-tools"); return; }
       if (node.path === "~cron" || node.path.startsWith("~cron/")) {
         openTabForNode(node);
         closeEntryModalIfOpen();
@@ -2541,7 +2544,7 @@ function WorkspacePageInner() {
                   headerLeftSlot={headerLeftSlot}
                   headerRightSlot={headerRightSlot}
                   onRuntimeStateChange={(runtime) => handleChatRuntimeStateChange(tab.id, runtime)}
-                  onOpenCloudSettings={() => handleNavigate("cloud")}
+                  onOpenCloudSettings={() => handleNavigate("models-and-tools")}
                   gatewaySessionKey={isGateway ? tab.sessionKey : undefined}
                   gatewaySessionId={isGateway ? tab.sessionId : undefined}
                   gatewayChannel={isGateway ? tab.channel : undefined}
@@ -2897,6 +2900,15 @@ function ContentRenderer({
         <div className="h-full overflow-y-auto">
           <div className="mx-auto max-w-5xl p-6">
             <IntegrationsPanel />
+          </div>
+        </div>
+      );
+
+    case "models-and-tools":
+      return (
+        <div className="h-full overflow-y-auto">
+          <div className="mx-auto max-w-5xl p-6">
+            <ModelsAndToolsPanel />
           </div>
         </div>
       );

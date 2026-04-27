@@ -246,6 +246,7 @@ function kindIsDerived(kind: ContentTab["kind"]): boolean {
     case "skills":
     case "integrations":
     case "cloud":
+    case "models-and-tools":
     case "crm-inbox":
     case "crm-calendar":
     case "crm-person":
@@ -292,6 +293,8 @@ function resolveDerivedContent(
       return { kind: "integrations" };
     case "cloud":
       return { kind: "cloud" };
+    case "models-and-tools":
+      return { kind: "models-and-tools" };
     case "crm-inbox":
       return { kind: "crm-inbox" };
     case "crm-calendar":

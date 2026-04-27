@@ -66,6 +66,7 @@ export type ContentTabKind =
   | "skills"
   | "integrations"
   | "cloud"
+  | "models-and-tools"
   | "crm-inbox"
   | "crm-calendar"
   | "crm-person"
@@ -343,6 +344,7 @@ export function inferContentTabKindFromPath(path: string): ContentTabKind {
   if (path === "~skills") return "skills";
   if (path === "~integrations") return "integrations";
   if (path === "~cloud") return "cloud";
+  if (path === "~models-and-tools") return "models-and-tools";
   if (path === "~crm/inbox") return "crm-inbox";
   if (path === "~crm/calendar") return "crm-calendar";
   return "file";
@@ -356,6 +358,7 @@ export function inferContentTabTitle(path: string, fallback?: string): string {
   if (path === "~skills") return "Skills";
   if (path === "~integrations") return "Integrations";
   if (path === "~cloud") return "Cloud";
+  if (path === "~models-and-tools") return "Models & Tools";
   if (path === "~crm/inbox") return "Inbox";
   if (path === "~crm/calendar") return "Calendar";
   return path.split("/").pop() || path;

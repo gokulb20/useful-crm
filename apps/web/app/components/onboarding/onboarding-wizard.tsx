@@ -21,31 +21,31 @@ import {
 import { ProfileSwitcher } from "../workspace/profile-switcher";
 import { CreateWorkspaceDialog } from "../workspace/create-workspace-dialog";
 
-type ClientStep = "identity" | "setup" | "sync";
+type ClientStep = "identity" | "setup" | "complete";
 
 const CLIENT_STEPS: Array<{ id: ClientStep; label: string }> = [
   { id: "identity", label: "Identity" },
   { id: "setup", label: "Setup" },
-  { id: "sync", label: "Sync" },
 ];
 
 /**
- * Maps the server's fine-grained onboarding state (6 steps) onto the client's
- * compressed 3-step view. `welcome` and `identity` collapse to Step 1. The
- * three connection steps + dench-cloud fold into a single "Setup" screen.
- * `backfill` is Step 3. `complete` is its own full-screen landing.
+ * Maps the server's onboarding state onto 2 client steps.
+ * `welcome` and `identity` → Step 1 (identity).
+ * `models-and-tools` (or legacy `dench-cloud`/`connect-gmail`/etc.) → Step 2 (setup).
+ * `complete` → done.
+ * Legacy steps (connect-gmail, connect-calendar, backfill) now collapse to "setup".
  */
 function clientStepFor(server: OnboardingStep): ClientStep | "complete" {
   switch (server) {
     case "welcome":
     case "identity":
       return "identity";
+    case "models-and-tools":
     case "dench-cloud":
     case "connect-gmail":
     case "connect-calendar":
-      return "setup";
     case "backfill":
-      return "sync";
+      return "setup";
     case "complete":
       return "complete";
   }
@@ -219,14 +219,7 @@ export function OnboardingWizard({
         previewNode: <PreviewOrbit />,
       };
     }
-    if (activeClientStep === "sync") {
-      const variant: PreviewVariant = "workspace-live";
-      return {
-        previewVariant: variant,
-        previewKey: "sync:people-table",
-        previewNode: <PreviewPeopleTable liveStats={liveStats} />,
-      };
-    }
+    // Complete or fallback
     return {
       previewVariant: "workspace-mock" as PreviewVariant,
       previewKey: "complete",
@@ -497,14 +490,6 @@ function StepContent({
           onAdvance={onAdvance}
           onRefresh={onRefresh}
           onStageChange={(stage) => onSetupStageChange(stage as WorkspaceMockStage)}
-        />
-      );
-    case "sync":
-      return (
-        <SyncStep
-          state={state}
-          onAdvance={onAdvance}
-          onLiveStats={onLiveStats}
         />
       );
     case "complete":

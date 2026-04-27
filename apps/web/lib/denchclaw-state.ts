@@ -38,19 +38,17 @@ const EMAIL_BODY_HYDRATION_FILENAME = "email-body-hydration-attempted.json";
 export type OnboardingStep =
   | "welcome"
   | "identity"
-  | "dench-cloud"
-  | "connect-gmail"
-  | "connect-calendar"
-  | "backfill"
+  | "models-and-tools"
+  | "dench-cloud" // legacy — kept for backward compat with existing onboarding state
+  | "connect-gmail" // legacy
+  | "connect-calendar" // legacy
+  | "backfill" // legacy
   | "complete";
 
 export const ONBOARDING_STEPS: OnboardingStep[] = [
   "welcome",
   "identity",
-  "dench-cloud",
-  "connect-gmail",
-  "connect-calendar",
-  "backfill",
+  "models-and-tools",
   "complete",
 ];
 
@@ -316,7 +314,33 @@ export function advanceOnboardingStep(
 }
 
 export function isOnboardingComplete(workspaceName?: string | null): boolean {
-  return readOnboardingState(workspaceName).currentStep === "complete";
+  const state = readOnboardingState(workspaceName);
+  // Modern flow: models-and-tools → complete
+  if (state.currentStep === "complete") return true;
+  // Backward compat: old flows that passed dench-cloud (or later) are also complete
+  if (state.currentStep === "dench-cloud" || state.currentStep === "connect-gmail" || state.currentStep === "connect-calendar" || state.currentStep === "backfill") return true;
+  // If identity step is done and they have a workspace, they're effectively done
+  if (state.completedSteps.includes("identity")) return true;
+  return false;
+}
+
+/**
+ * Force-complete onboarding. Used when a user has an existing workspace
+ * but their onboarding state is stale (e.g., from the old multi-step flow).
+ */
+export function completeOnboarding(workspaceName?: string | null): OnboardingState {
+  const current = readOnboardingState(workspaceName);
+  const completed = new Set(current.completedSteps);
+  completed.add("welcome");
+  completed.add("identity");
+  completed.add("models-and-tools");
+  completed.add("complete");
+  const merged: OnboardingState = {
+    ...current,
+    completedSteps: Array.from(completed),
+    currentStep: "complete",
+  };
+  return writeOnboardingState(merged, workspaceName);
 }
 
 // ---------------------------------------------------------------------------

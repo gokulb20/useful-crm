@@ -98,6 +98,7 @@ export type ContentState =
   | { kind: "skill-store" }
   | { kind: "integrations" }
   | { kind: "cloud" }
+  | { kind: "models-and-tools" }
   | { kind: "cron-job"; jobId: string; job: CronJob }
   | { kind: "cron-session"; jobId: string; job: CronJob; sessionId: string; run: CronRunLogEntry }
   | { kind: "duckdb-missing" }

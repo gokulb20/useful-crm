@@ -82,11 +82,10 @@ type WorkspaceSidebarProps = {
   activeWorkspace?: string | null;
   /** Called after workspace switches or workspace creation so parent can refresh state. */
   onWorkspaceChanged?: () => void;
-  /** Navigate to a sidebar section (cloud, integrations, skills, cron). */
+  /** Navigate to a sidebar section (models-and-tools, skills, cron). */
   onNavigate?: (
     target:
-      | "cloud"
-      | "integrations"
+      | "models-and-tools"
       | "skills"
       | "cron"
       | "crm-people"
@@ -362,18 +361,14 @@ export function WorkspaceSidebar({
 
 	const bottomNavItems = [
 		{
-			id: "cloud" as const,
-			label: "Cloud",
+			id: "models-and-tools" as const,
+			label: "Models & Tools",
 			icon: (
 				<svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-					<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+					<path d="M12 6V3H3v18h18V6h-9z" />
+					<circle cx="18" cy="15" r="3" />
 				</svg>
 			),
-		},
-		{
-			id: "integrations" as const,
-			label: "Integrations",
-			icon: <RiApps2AiLine className="h-4 w-4 shrink-0" aria-hidden />,
 		},
 		{
 			id: "skills" as const,
