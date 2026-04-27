@@ -183,10 +183,15 @@ function normalizeModelOverride(modelOverride?: string): string | undefined {
 	if (typeof modelOverride !== "string" || !modelOverride.trim()) {
 		return undefined;
 	}
+	// Strip the dench-cloud/ namespace prefix so the gateway receives
+	// a bare model ID (e.g. "kimi-k2.6") rather than a namespaced one
+	// (e.g. "dench-cloud/kimi-k2.6").  The prefix is a config-level
+	// convention for eligibility and agent defaults — the gateway's
+	// sessions.patch expects the plain stableId.
 	const normalized = modelOverride.trim();
 	return normalized.startsWith("dench-cloud/")
-		? normalized
-		: `dench-cloud/${normalized}`;
+		? normalized.slice("dench-cloud/".length)
+		: normalized;
 }
 
 type AgentSubscribeSupport = "unknown" | "supported" | "unsupported";
@@ -937,9 +942,6 @@ class GatewayProcessHandle
 
 		const sessionKey = this.params.sessionKey;
 		const msg = this.params.message ?? "";
-		const normalizedModelOverride = normalizeModelOverride(
-			this.params.modelOverride,
-		);
 		// Always use chat.send so runs are registered in the gateway's
 		// session-level tracking.  The `agent` RPC scopes runs to the
 		// originating WebSocket, making them invisible to chat.abort

@@ -277,7 +277,7 @@ describe("agent-runner", () => {
 
 			expect(patchFrame?.params).toMatchObject({
 				key: "agent:main:web:sess-model",
-				model: "dench-cloud/gpt-5.4",
+				model: "gpt-5.4",
 			});
 			expect(sendFrame?.params).toMatchObject({
 				message: "hello",
