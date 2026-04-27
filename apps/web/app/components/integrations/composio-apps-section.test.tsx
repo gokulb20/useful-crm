@@ -301,13 +301,13 @@ describe("ComposioAppsSection", () => {
     expect(screen.getByRole("button", { name: "Connect another account" })).toBeInTheDocument();
   });
 
-  it("shows MCP repair bar only when status is unhealthy", async () => {
+  it("shows MCP repair bar when connections fail and status is unhealthy", async () => {
     const warningStatus = {
       ...statusPayload,
       summary: {
         level: "error" as const,
         verified: false,
-        message: "Dench Integrations is configured, but a live agent session could not see the tools directly.",
+        message: "Integrations is configured, but a live agent session could not see the tools directly.",
       },
       liveAgent: {
         status: "fail" as const,
@@ -317,25 +317,42 @@ describe("ComposioAppsSection", () => {
     };
     installFetchMock(warningStatus);
 
+    // Override connections fetch to return an error so MCP status is auto-fetched
+    (global.fetch as ReturnType<typeof vi.fn>).mockImplementation(async (input: RequestInfo | URL) => {
+      const url = typeof input === "string" ? input : input.toString();
+
+      if (url.includes("/api/composio/connections")) {
+        return new Response(JSON.stringify({ error: "Failed to load connections" }), { status: 500 });
+      }
+
+      if (url === "/api/composio/status") {
+        return new Response(JSON.stringify(warningStatus));
+      }
+
+      if (url.startsWith("/api/composio/toolkits")) {
+        return new Response(JSON.stringify(marketplacePageOne));
+      }
+
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+
     render(<ComposioAppsSection eligible lockBadge={null} />);
 
     await waitFor(() => {
-      expect(screen.getByText("Dench Integrations is configured, but a live agent session could not see the tools directly.")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Repair" })).toBeInTheDocument();
     });
 
-    expect(screen.queryByText(/Composio MCP/i)).not.toBeInTheDocument();
     expect(screen.getAllByText("A live agent session could not see the tools directly.").length).toBeGreaterThan(0);
     expect(screen.getByText("Evidence: GMAIL_FETCH_EMAILS")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Repair" })).toBeInTheDocument();
   });
 
-  it("does not show a repair bar when live verification is still pending", async () => {
+  it("does not show a repair bar on successful data load", async () => {
     const pendingStatus = {
       ...statusPayload,
       summary: {
         level: "healthy" as const,
         verified: false,
-        message: "Dench Integrations is configured and the gateway is reachable. Live-agent verification is pending.",
+        message: "Integrations is configured and the gateway is reachable. Live-agent verification is pending.",
       },
       liveAgent: {
         status: "unknown" as const,
@@ -351,6 +368,7 @@ describe("ComposioAppsSection", () => {
       expect(screen.getByText("Gmail")).toBeInTheDocument();
     });
 
+    // MCP status is not auto-fetched on successful data load, so no repair bar
     expect(screen.queryByRole("button", { name: "Repair" })).not.toBeInTheDocument();
   });
 
@@ -378,9 +396,9 @@ describe("ComposioAppsSection", () => {
   });
 
   it("shows lock badge when not eligible", () => {
-    render(<ComposioAppsSection eligible={false} lockBadge="Get Dench Cloud API Key" />);
+    render(<ComposioAppsSection eligible={false} lockBadge="Get Cloud API Key" />);
 
-    expect(screen.getByText("Available with Dench Cloud")).toBeInTheDocument();
-    expect(screen.getByText("Get Dench Cloud API Key")).toBeInTheDocument();
+    expect(screen.getByText("Available with Cloud")).toBeInTheDocument();
+    expect(screen.getByText("Get Cloud API Key")).toBeInTheDocument();
   });
 });

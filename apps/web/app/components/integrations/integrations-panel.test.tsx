@@ -107,9 +107,9 @@ describe("IntegrationsPanel", () => {
     render(<IntegrationsPanel />);
 
     await waitFor(() => {
-      expect(screen.getByText("Available with Dench Cloud")).toBeInTheDocument();
+      expect(screen.getByText("Available with Cloud")).toBeInTheDocument();
     });
 
-    expect(screen.getByText("Get Dench Cloud API Key")).toBeInTheDocument();
+    expect(screen.getByText("Get Cloud API Key")).toBeInTheDocument();
   });
 });
