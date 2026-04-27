@@ -196,6 +196,7 @@ export function ComposioAppsSection({
   const [mcpStatus, setMcpStatus] = useState<ComposioMcpStatus | null>(null);
   const [statusError, setStatusError] = useState<string | null>(null);
   const [repairingMcp, setRepairingMcp] = useState(false);
+  const [mcpStatusFetched, setMcpStatusFetched] = useState(false);
   const [optimisticConnectedToolkits, setOptimisticConnectedToolkits] = useState<ComposioToolkit[]>([]);
   const initialFetchStartedRef = useRef(false);
   const marketplaceRequestKeyRef = useRef("");
@@ -239,10 +240,12 @@ export function ComposioAppsSection({
       if (statusRes.ok) {
         setMcpStatus((await statusRes.json()) as ComposioMcpStatus);
         setStatusError(null);
+        setMcpStatusFetched(true);
         return;
       }
 
       setMcpStatus(null);
+      setMcpStatusFetched(true);
       const err = await statusRes.json().catch(() => ({}));
       setStatusError(
         (err as { error?: string }).error
@@ -250,6 +253,7 @@ export function ComposioAppsSection({
       );
     } catch (err) {
       setMcpStatus(null);
+      setMcpStatusFetched(true);
       setStatusError(
         err instanceof Error ? err.message : formatDenchIntegrationsStatusError("load"),
       );
@@ -330,9 +334,14 @@ export function ComposioAppsSection({
         connectionsError,
       }));
 
-      window.setTimeout(() => {
-        void fetchMcpStatus();
-      }, 0);
+      // Only auto-fetch MCP status when connections failed — not on
+      // successful loads.  The health check bar is noisy and confusing
+      // when everything is actually working fine.
+      if (connectionsError) {
+        window.setTimeout(() => {
+          void fetchMcpStatus();
+        }, 0);
+      }
       void marketplacePreFetch;
     } catch (err) {
       setMcpStatus(null);
@@ -699,8 +708,8 @@ export function ComposioAppsSection({
 
   return (
     <div>
-      {/* MCP status bar */}
-      {(statusError || (mcpStatus && mcpStatus.summary.level !== "healthy")) && (
+      {/* MCP status bar — only shown after an explicit health check or repair */}
+      {mcpStatusFetched && (statusError || (mcpStatus && mcpStatus.summary.level !== "healthy")) && (
         <div
           className="mb-6 flex items-start justify-between gap-3 rounded-xl px-3 py-2 text-xs"
           style={{
