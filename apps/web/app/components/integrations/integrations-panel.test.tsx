@@ -36,7 +36,7 @@ const toolkitsPayload = {
 const connectionsPayload = { connections: [] };
 
 const statusPayload = {
-  summary: { level: "healthy", verified: true, message: "Dench Integrations is healthy." },
+  summary: { level: "healthy", verified: true, message: "Integrations is healthy." },
   config: { status: "pass", detail: "OK." },
   gatewayTools: { status: "pass", detail: "OK.", toolCount: 4 },
   liveAgent: { status: "pass", detail: "OK.", evidence: [] },

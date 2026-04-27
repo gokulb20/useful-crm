@@ -48,7 +48,7 @@ const integrationsState: IntegrationsState = {
 };
 
 describe("DenchIntegrationsSection", () => {
-  it("renders Apollo enrichment with Dench branding in settings", () => {
+  it("renders Apollo enrichment in settings", () => {
     const { container } = render(
       <DenchIntegrationsSection
         data={integrationsState}
@@ -57,9 +57,9 @@ describe("DenchIntegrationsSection", () => {
       />,
     );
 
-    expect(screen.getByText("Dench Enrichments")).toBeInTheDocument();
+    expect(screen.getByText("Enrichment")).toBeInTheDocument();
     expect(screen.queryByText("Apollo Enrichment")).not.toBeInTheDocument();
-    expect(screen.getByRole("switch", { name: "Toggle Dench Enrichments" })).toBeInTheDocument();
-    expect(container.querySelector('img[src="/dench-workspace-icon.png"]')).toBeTruthy();
+    expect(screen.getByRole("switch", { name: "Toggle Enrichment" })).toBeInTheDocument();
+    expect(container.querySelector('img[src="/assistant-icon.png"]')).toBeTruthy();
   });
 });

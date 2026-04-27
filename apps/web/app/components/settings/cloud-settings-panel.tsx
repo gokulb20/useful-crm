@@ -65,7 +65,7 @@ type ActionNotice = {
 type IntegrationDraftState = Record<DenchIntegrationId, boolean>;
 
 const MAX_MODE_PROVIDER_LOGOS = [
-  { id: "dench", name: "Dench", src: "/assistant-icon.png", rounded: true },
+  { id: "dench", name: "Cloud", src: "/assistant-icon.png", rounded: true },
   { id: "aviato", name: "Aviato", src: "/integrations/aviato.ico", rounded: true },
   { id: "apollo", name: "Apollo", src: "/integrations/apollo.ico", rounded: true },
   { id: "pdl", name: "People Data Labs", src: "/integrations/people-data-labs.ico", rounded: true },

@@ -141,7 +141,7 @@ const statusPayload: {
   summary: {
     level: "healthy" as const,
     verified: true,
-    message: "Dench Integrations is healthy.",
+    message: "Integrations is healthy.",
   },
   config: {
     status: "pass" as const,

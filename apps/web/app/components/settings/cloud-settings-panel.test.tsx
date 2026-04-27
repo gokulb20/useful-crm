@@ -95,7 +95,7 @@ const integrationsState: IntegrationsState = {
       available: false,
       locked: true,
       lockReason: "dench_not_primary",
-      lockBadge: "Use Dench Cloud",
+      lockBadge: "Use Cloud",
       gatewayBaseUrl: "https://gateway.merseoriginals.com",
       auth: { configured: true, source: "config" },
       plugin: null,
@@ -117,7 +117,7 @@ const integrationsState: IntegrationsState = {
       available: false,
       locked: true,
       lockReason: "dench_not_primary",
-      lockBadge: "Use Dench Cloud",
+      lockBadge: "Use Cloud",
       gatewayBaseUrl: "https://gateway.merseoriginals.com",
       auth: { configured: true, source: "config" },
       plugin: null,
@@ -139,7 +139,7 @@ const integrationsState: IntegrationsState = {
       available: false,
       locked: true,
       lockReason: "dench_not_primary",
-      lockBadge: "Use Dench Cloud",
+      lockBadge: "Use Cloud",
       gatewayBaseUrl: "https://gateway.merseoriginals.com",
       auth: { configured: true, source: "config" },
       plugin: null,
@@ -162,7 +162,7 @@ describe("CloudSettingsPanel", () => {
     vi.restoreAllMocks();
   });
 
-  it("shows the rich picker placeholder when Dench Cloud is not primary", async () => {
+  it("shows the rich picker placeholder when Cloud is not primary", async () => {
     global.fetch = vi.fn(async (input: RequestInfo | URL) => {
       const url = typeof input === "string" ? input : input.toString();
       if (url === "/api/settings/cloud") {
@@ -312,7 +312,7 @@ describe("CloudSettingsPanel", () => {
 
     await screen.findByRole("switch", { name: "Enable enrichment max mode" });
 
-    expect(screen.getByTitle("Dench")).toBeInTheDocument();
+    expect(screen.getByTitle("Cloud")).toBeInTheDocument();
     expect(screen.getByTitle("Aviato")).toBeInTheDocument();
     expect(screen.getByTitle("Apollo")).toBeInTheDocument();
     expect(screen.getByTitle("People Data Labs")).toBeInTheDocument();

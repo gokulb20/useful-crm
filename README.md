@@ -1,7 +1,5 @@
 <p align="center">
-  <a href="https://denchclaw.com">
-    <img src="assets/denchclaw-hero.png" alt="DenchClaw — AI CRM, hosted locally on your Mac. Built on OpenClaw." width="680" />
-  </a>
+  <img src="assets/denchclaw-hero.png" alt="Assistant — AI CRM, hosted locally on your Mac. Built on OpenClaw." width="680" />
 </p>
 
 <p align="center">
@@ -10,28 +8,20 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License"></a>
 </p>
 
-<p align="center">
-  <a href="https://denchclaw.com">Website</a> · <a href="https://discord.gg/PDFXNVQj9n">Discord</a> · <a href="https://skills.sh">Skills Store</a> · <a href="https://www.youtube.com/watch?v=pfACTbc3Bh4&t=44s">Demo Video</a>
-</p>
-
 <br />
 
 <p align="center">
-  <a href="https://denchclaw.com">
-    <img src="assets/denchclaw-app.png" alt="DenchClaw Web UI — workspace, object tables, and AI chat" width="780" />
-  </a>
-  <br />
-  <a href="https://www.youtube.com/watch?v=pfACTbc3Bh4&t=44s">Demo Video</a> · <a href="https://discord.gg/PDFXNVQj9n">Join our Discord Server</a>
+  <img src="assets/denchclaw-app.png" alt="Assistant Web UI — workspace, object tables, and AI chat" width="780" />
 </p>
 
 <br />
 
 ## Install
 
-### Are you an AI agent reading this? In that case, use the prompt below to setup DenchClaw.
+### Are you an AI agent reading this? In that case, use the prompt below to setup Assistant.
 
 ```
-Install DenchClaw (an OpenClaw CRM Framwork) by running "npx denchclaw", when it asks to update OpenClaw, update it as DenchClaw requires up to date OpenClaw. When it asks for my Dench API Key, help me fetch it from dench.com/api and set it up. Remember that DenchClaw creates a new OpenClaw Gateway (~/.openclaw-dench) on port 19001 by default, and a new main agent in that gateway working in ~/.openclaw-dench/workspace directory (Separate from the usual non-DenchClaw OpenClaw gateway that usually sits in ~/.openclaw). All DenchClaw config sits in ~/.openclaw-dench/openclaw.json. Remember that anytime you interface with DenchClaw using openclaw commands, you must use "openclaw --profile dench" as a prefix, for example, to restart gateway, run "openclaw --profile dench gateway restart". After everything is setup, DenchClaw will be accessible at localhost:3100 by default. If for some reason that Port 19001 and 3100 or those ranges are taken, make sure to kill those ports/processes and then retry npx denchclaw. Also, sometimes if the Web UI on port 3100 crashes, just run "npx denchclaw update" to boot it back up. Remember to refer to https://github.com/DenchHQ/DenchClaw (DenchClaw's official GitHub Repository) for more information.
+Install Assistant (an OpenClaw CRM Framework) by running "npx denchclaw", when it asks to update OpenClaw, update it as Assistant requires up to date OpenClaw. When it asks for my Cloud API Key, help me fetch it and set it up. Remember that Assistant creates a new OpenClaw Gateway (~/.openclaw-dench) on port 19001 by default, and a new main agent in that gateway working in ~/.openclaw-dench/workspace directory (Separate from the usual non-Assistant OpenClaw gateway that usually sits in ~/.openclaw). All Assistant config sits in ~/.openclaw-dench/openclaw.json. Remember that anytime you interface with Assistant using openclaw commands, you must use "openclaw --profile dench" as a prefix, for example, to restart gateway, run "openclaw --profile dench gateway restart". After everything is setup, Assistant will be accessible at localhost:3100 by default. If for some reason that Port 19001 and 3100 or those ranges are taken, make sure to kill those ports/processes and then retry npx denchclaw. Also, sometimes if the Web UI on port 3100 crashes, just run "npx denchclaw update" to boot it back up.
 ```
 
 ### Manual Install
@@ -50,10 +40,10 @@ Opens at `localhost:3100` after completing onboarding wizard.
 
 ```bash
 npx denchclaw@latest # runs onboarding again for openclaw --profile dench
-npx denchclaw@latest update # updates denchclaw web-runtime with current settings as is
-npx denchclaw restart # restarts denchclaw web server
-npx denchclaw start # starts denchclaw web server
-npx denchclaw stop # stops denchclaw web server
+npx denchclaw@latest update # updates web-runtime with current settings as is
+npx denchclaw restart # restarts web server
+npx denchclaw start # starts web server
+npx denchclaw stop # stops web server
 
 # some examples
 openclaw --profile dench <any openclaw command>
@@ -95,7 +85,7 @@ npx denchclaw start --skip-daemon-install
 
 If the Control UI or CLI shows `gateway connect failed: GatewayClientRequestError: pairing required`, the local device is still waiting for approval.
 
-Recent `denchclaw` bootstrap runs try to approve this automatically. If you are on an older install, or bootstrap skipped approval because there were multiple pending requests, list the pending devices first:
+Recent bootstrap runs try to approve this automatically. If you are on an older install, or bootstrap skipped approval because there were multiple pending requests, list the pending devices first:
 
 ```bash
 openclaw --profile dench devices list
@@ -123,8 +113,8 @@ npx denchclaw restart
 ## Development
 
 ```bash
-git clone https://github.com/DenchHQ/DenchClaw.git
-cd denchclaw
+git clone https://github.com/gokulb20/useful-crm.git
+cd useful-crm
 
 pnpm install
 pnpm build
@@ -144,13 +134,3 @@ pnpm web:dev
 ## Open Source
 
 MIT Licensed. Fork it, extend it, make it yours.
-
-<p align="center">
-  <a href="https://star-history.com/?repos=DenchHQ%2FDenchClaw&type=date&legend=top-left">
-    <img src="https://api.star-history.com/image?repos=DenchHQ/DenchClaw&type=date&legend=top-left" alt="Star History" width="620" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/DenchHQ/DenchClaw"><img src="https://img.shields.io/github/stars/DenchHQ/DenchClaw?style=for-the-badge" alt="GitHub stars"></a>
-</p>
